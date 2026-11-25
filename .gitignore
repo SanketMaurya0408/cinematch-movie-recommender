@@ -1,0 +1,17 @@
+# Local Python environment & caches
+.venv/
+__pycache__/
+*.py[cod]
+
+# Large precomputed model pickle (app.py builds from CSVs automatically when absent)
+movie_data.pkl
+
+# Local runtime caches and legacy files
+poster_cache/
+movie_history.json
+watchlist.json
+
+# IDE and agent directories
+.claude/
+.agents/
+.vscode/
