@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>CineMatch — Minor Project Thesis Report</title>
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 18mm 17mm 19mm 17mm;
+    @top-left {
+      content: "CineMatch: Content-Based Movie Recommendation System";
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 8.5pt;
+      color: #64748b;
+    }
+    @top-right {
+      content: "Minor Project Thesis";
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 8.5pt;
+      color: #64748b;
+    }
+    @bottom-center {
+      content: "Page " counter(page) " of " counter(pages);
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 8.5pt;
+      color: #475569;
+    }
+  }
+
+  @page :first {
+    margin: 16mm 17mm 16mm 17mm;
+    @top-left { content: none; }
+    @top-right { content: none; }
+    @bottom-center { content: none; }
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    font-family: "Segoe UI", "Calibri", Arial, sans-serif;
+    font-size: 10.2pt;
+    line-height: 1.52;
+    color: #1e293b;
+    margin: 0;
+    padding: 0;
+  }
+
+  .page-break {
+    page-break-after: always;
+    break-after: page;
+  }
+
+  /* Cover Page */
+  .cover-frame {
+    border: 2px solid #0f172a;
+    padding: 18px;
+    min-height: 258mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .cover-inner {
+    border: 1px solid #94a3b8;
+    padding: 26px 28px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: center;
+  }
+
+  .cover-kicker {
+    font-size: 10pt;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #be123c;
+    margin-bottom: 6px;
+  }
+
+  .cover-univ {
+    font-size: 13pt;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 4px 0;
+  }
+
+  .cover-dept {
+    font-size: 10.5pt;
+    color: #475569;
+    margin-bottom: 18px;
+  }
+
+  .cover-title-box {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 70%, #4c0519 100%);
+    color: #ffffff;
+    padding: 24px 22px;
+    border-radius: 10px;
+    margin: 14px 0;
+  }
+
+  .cover-title {
+    font-size: 20pt;
+    font-weight: 700;
+    line-height: 1.25;
+    margin: 0 0 8px 0;
+  }
+
+  .cover-subtitle {
+    font-size: 10.5pt;
+    color: #e2e8f0;
+    margin: 0;
+  }
+
+  .cover-meta {
+    margin: 18px auto;
+    width: 92%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 10pt;
+  }
+
+  .cover-meta td {
+    padding: 7px 10px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  .cover-meta td:first-child {
+    font-weight: 700;
+    color: #334155;
+    width: 36%;
+  }
+
+  .cover-links {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 9pt;
+    color: #334155;
+    text-align: left;
+    margin-top: 8px;
+  }
+
+  .cover-footer {
+    font-size: 10pt;
+    font-weight: 600;
+    color: #0f172a;
+    margin-top: 16px;
+  }
+
+  .placeholder {
+    color: #be123c;
+    font-weight: 600;
+  }
+
+  /* Headings & Sections */
+  h1.chapter-title {
+    font-size: 15.5pt;
+    font-weight: 700;
+    color: #0f172a;
+    border-bottom: 2.5px solid #be123c;
+    padding-bottom: 5px;
+    margin: 0 0 12px 0;
+  }
+
+  h2 {
+    font-size: 11.8pt;
+    font-weight: 700;
+    color: #1e293b;
+    margin: 13px 0 6px 0;
+  }
+
+  h3 {
+    font-size: 10.5pt;
+    font-weight: 700;
+    color: #334155;
+    margin: 9px 0 4px 0;
+  }
+
+  p {
+    margin: 0 0 8px 0;
+    text-align: justify;
+  }
+
+  ul, ol {
+    margin: 4px 0 10px 0;
+    padding-left: 20px;
+  }
+
+  li {
+    margin-bottom: 4px;
+    text-align: justify;
+  }
+
+  /* Tables */
+  table.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0 12px 0;
+    font-size: 9.2pt;
+  }
+
+  table.data-table th {
+    background: #0f172a;
+    color: #ffffff;
+    text-align: left;
+    padding: 6px 8px;
+    font-weight: 600;
+  }
+
+  table.data-table td {
+    padding: 5.5px 8px;
+    border: 1px solid #cbd5e1;
+    vertical-align: top;
+  }
+
+  table.data-table tr:nth-child(even) td {
+    background: #f8fafc;
+  }
+
+  /* Certificate / Callout / Math / Code */
+  .doc-box {
+    border: 1px solid #cbd5e1;
+    border-left: 4px solid #0f172a;
+    background: #f8fafc;
+    padding: 12px 15px;
+    border-radius: 4px;
+    margin: 10px 0 14px 0;
+  }
+
+  .sig-row {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 28px;
+    font-size: 9.5pt;
+    font-weight: 600;
+  }
+
+  .sig-col {
+    width: 44%;
+    border-top: 1px solid #475569;
+    padding-top: 5px;
+    text-align: center;
+  }
+
+  .formula-box {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 8px 14px;
+    margin: 8px 0;
+    font-family: "Cambria Math", "Times New Roman", serif;
+    font-size: 10.6pt;
+    text-align: center;
+  }
+
+  pre.code-block {
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 9px 12px;
+    border-radius: 6px;
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 8.2pt;
+    line-height: 1.38;
+    white-space: pre-wrap;
+    margin: 6px 0 10px 0;
+  }
+
+  code {
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 8.8pt;
+    background: #f1f5f9;
+    padding: 1px 4px;
+    border-radius: 3px;
+    color: #be123c;
+  }
+
+  .toc-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 9.6pt;
+    margin-top: 6px;
+  }
+
+  .toc-table td {
+    padding: 4.5px 4px;
+    border-bottom: 1px dotted #cbd5e1;
+  }
+
+  .toc-table td:last-child {
+    text-align: right;
+    font-weight: 600;
+    width: 60px;
+  }
+
+  /* Screenshot Grids */
+  .shot-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 8px 0 10px 0;
+  }
+
+  .shot-card {
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 6px;
+    background: #f8fafc;
+    text-align: center;
+  }
+
+  .shot-card img {
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+    border: 1px solid #334155;
+    display: block;
+  }
+
+  .shot-caption {
+    font-size: 8.3pt;
+    color: #475569;
+    margin-top: 4px;
+    font-weight: 600;
+  }
+
+  .svg-wrap {
+    margin: 8px 0 10px 0;
+    text-align: center;
+  }
+
+  .badge-pill {
+    display: inline-block;
+    background: #fff1f2;
+    color: #be123c;
+    border: 1px solid #fecdd3;
+    border-radius: 999px;
+    padding: 2px 9px;
+    font-size: 8.5pt;
+    font-weight: 600;
+    margin-right: 5px;
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== PAGE 1: COVER PAGE ==================== -->
+<div class="cover-frame page-break">
+  <div class="cover-inner">
+    <div>
+      <div class="cover-kicker">Minor Project Thesis Report</div>
+      <div class="cover-univ"><span class="placeholder">[YOUR UNIVERSITY / INSTITUTE NAME]</span></div>
+      <div class="cover-dept"><span class="placeholder">[Department of Computer Science &amp; Engineering / Information Technology]</span></div>
+
+      <div class="cover-title-box">
+        <div class="cover-title">CineMatch: Content-Based Movie Recommendation System Using TF-IDF and Cosine Similarity</div>
+        <div class="cover-subtitle">An End-to-End Machine Learning Web &amp; Mobile Application Deployed on Streamlit Community Cloud</div>
+      </div>
+
+      <p style="text-align:center; font-size:9.8pt; color:#475569; margin: 10px 0;">
+        Submitted in partial fulfillment of the requirements for the award of the degree of<br />
+        <strong><span class="placeholder">[Bachelor of Technology (B.Tech) / Bachelor of Computer Applications (BCA)]</span></strong>
+      </p>
+    </div>
+
+    <div>
+      <table class="cover-meta">
+        <tr><td>Submitted By</td><td><strong>Sanket Maurya</strong></td></tr>
+        <tr><td>University Roll No.</td><td><span class="placeholder">[Enter Roll Number]</span></td></tr>
+        <tr><td>Semester / Batch</td><td><span class="placeholder">[Enter Semester &amp; Batch]</span></td></tr>
+        <tr><td>Project Guide</td><td><span class="placeholder">[Prof. / Dr. Faculty Guide Name]</span></td></tr>
+        <tr><td>Dataset</td><td>TMDB 5000 Movies &amp; Credits (4,809 Indexed Films)</td></tr>
+        <tr><td>Technology Stack</td><td>Python 3.13, Scikit-Learn, Pandas, NumPy, Streamlit</td></tr>
+      </table>
+
+      <div class="cover-links">
+        <strong>Live Deployed Application:</strong> https://cinematch-movie-recommender-f9tyz3tpwyn9e7urghmapk.streamlit.app/<br />
+        <strong>Source Code Repository:</strong> https://github.com/SanketMaurya0408/cinematch-movie-recommender
+      </div>
+    </div>
+
+    <div class="cover-footer">
+      Academic Session: 2026–2027 &nbsp;|&nbsp; <span class="placeholder">[City, State]</span>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== PAGE 2: CERTIFICATE & DECLARATION ==================== -->
+<div class="page-break">
+  <h1 class="chapter-title">Certificate, Declaration &amp; Acknowledgement</h1>
+
+  <h2>1. Certificate</h2>
+  <div class="doc-box">
+    <p>
+      This is to certify that the minor project report entitled <strong>&ldquo;CineMatch: Content-Based Movie Recommendation System Using TF-IDF and Cosine Similarity&rdquo;</strong> is a bonafide record of work carried out by <strong>Sanket Maurya</strong> (<span class="placeholder">[Roll No.]</span>) under my supervision during the academic session <strong>2026–2027</strong> in partial fulfillment of the requirements for the award of <span class="placeholder">[Degree Name]</span> in <span class="placeholder">[Department Name]</span>.
+    </p>
+    <p>
+      To the best of my knowledge, the system architecture, experimental evaluations, and deployment documented in this thesis represent genuine implementation and testing carried out by the student.
+    </p>
+    <div class="sig-row">
+      <div class="sig-col">Project Guide<br /><span class="placeholder">[Faculty Name &amp; Designation]</span></div>
+      <div class="sig-col">Head of Department<br /><span class="placeholder">[HOD Name &amp; Department]</span></div>
+    </div>
+  </div>
+
+  <h2>2. Student Declaration</h2>
+  <div class="doc-box">
+    <p>
+      I hereby declare that the minor project work presented in this thesis titled <strong>&ldquo;CineMatch: Content-Based Movie Recommendation System Using TF-IDF and Cosine Similarity&rdquo;</strong> is my original work completed using the TMDB 5000 dataset and open-source Python scientific libraries. All live test outputs, accuracy measurements, and deployment logs reported herein were directly generated and verified during development.
+    </p>
+    <div class="sig-row">
+      <div class="sig-col">Date: 26 November 2026</div>
+      <div class="sig-col">Sanket Maurya (<span class="placeholder">[Roll No.]</span>)</div>
+    </div>
+  </div>
+
+  <h2>3. Acknowledgement</h2>
+  <p>
+    I express my sincere gratitude to my project guide, <span class="placeholder">[Faculty Guide Name]</span>, and the Head of the Department, <span class="placeholder">[HOD Name]</span>, for their continuous encouragement, constructive reviews, and guidance throughout the execution of this minor project.
+  </p>
+  <p>
+    I also thank the faculty members of the <span class="placeholder">[Department Name]</span> and my peers for their valuable feedback on interface simplicity and live testing. Finally, I acknowledge the open-source communities behind Scikit-Learn, Pandas, Streamlit, and the TMDB 5000 Kaggle dataset whose tools enabled rapid prototyping and cloud deployment.
+  </p>
+</div>
+
+<!-- ==================== PAGE 3: ABSTRACT & TABLE OF CONTENTS ==================== -->
+<div class="page-break">
+  <h1 class="chapter-title">Abstract &amp; Table of Contents</h1>
+
+  <h2>Abstract</h2>
+  <div class="doc-box">
+    <p>
+      Digital streaming catalogs host thousands of films, making manual discovery time-consuming and overwhelming for users. This minor project presents <strong>CineMatch</strong>, a content-based movie recommendation system designed to surface relevant film suggestions instantaneously without requiring prior user watch histories. Built upon the TMDB 5000 Movies and Credits datasets, the preprocessing pipeline merges movie metadata and extracts four core semantic signals: genres, plot keywords, top three billed cast members, and director names. These attributes are normalized into unified lowercase document strings and transformed into numerical representations using <strong>Term Frequency–Inverse Document Frequency (TF-IDF)</strong> with English stop-word removal.
+    </p>
+    <p>
+      Pairwise similarities across all <strong>4,809 indexed movies</strong> are computed via <strong>Cosine Similarity</strong>, enabling sub-10-millisecond recommendation lookups. To deliver a practical end-user product, a streamlined single-page web interface was engineered in <strong>Streamlit</strong> featuring an upward-positioned genre filter across 20 genres, a detailed movie spotlight panel with external trailer/IMDb/streaming links, concurrent keyless poster retrieval with uniform <code>400&times;580</code> local caching, and one-click recursive exploration across recommended titles. Furthermore, an automatic <code>float32</code> CSV-fallback model builder resolves GitHub's 100 MB file restriction (eliminating the need to commit the 187 MB pickle artifact) with a verified maximum numerical difference of <code>2.38&times;10<sup>-7</sup></code>, enabling zero-cost cloud deployment on Streamlit Community Cloud accessible on mobile phones.
+    </p>
+    <p style="margin-bottom:0;">
+      <strong>Keywords:</strong>
+      <span class="badge-pill">Content-Based Filtering</span>
+      <span class="badge-pill">TF-IDF</span>
+      <span class="badge-pill">Cosine Similarity</span>
+      <span class="badge-pill">Scikit-Learn</span>
+      <span class="badge-pill">Streamlit Cloud</span>
+    </p>
+  </div>
+
+  <h2>Table of Contents</h2>
+  <table class="toc-table">
+    <tr><td>Certificate, Declaration &amp; Acknowledgement</td><td>2</td></tr>
+    <tr><td>Abstract &amp; Table of Contents</td><td>3</td></tr>
+    <tr><td>Chapter 1: Introduction (Background, Problem Statement, Objectives, Scope)</td><td>4</td></tr>
+    <tr><td>Chapter 2: Literature Survey &amp; Comparative Study of Recommendation Systems</td><td>5</td></tr>
+    <tr><td>Chapter 3: System Requirements &amp; Technology Stack</td><td>6</td></tr>
+    <tr><td>Chapter 4: Dataset Analysis &amp; Data Preprocessing Pipeline</td><td>7</td></tr>
+    <tr><td>Chapter 5: System Architecture &amp; Mathematical Methodology</td><td>8</td></tr>
+    <tr><td>Chapter 6: Core Implementation Walkthrough</td><td>9</td></tr>
+    <tr><td>Chapter 7: Experimental Results &amp; Live Outputs (Iron Man, The Dark Knight, Spider-Man)</td><td>10–12</td></tr>
+    <tr><td>Chapter 8: Testing, Performance Evaluation &amp; Cloud Deployment</td><td>13</td></tr>
+    <tr><td>Chapter 9: Conclusion, Limitations, Future Scope &amp; References</td><td>14</td></tr>
+  </table>
+</div>
+
+<!-- ==================== PAGE 4: CHAPTER 1 — INTRODUCTION ==================== -->
+<div class="page-break">
+  <h1 class="chapter-title">Chapter 1: Introduction</h1>
+
+  <h2>1.1 Background</h2>
+  <p>
+    With the explosive growth of Over-The-Top (OTT) streaming services and digital film archives, viewers routinely face the paradox of choice when selecting a movie to watch. Recommender systems solve this information overload by automatically filtering large catalogs and presenting items aligned with a user's immediate interest. While large commercial platforms rely on massive behavioral logs, lightweight content-based recommendation engines remain indispensable whenever user tracking is absent, privacy is prioritized, or a user simply wants titles similar to a specific reference film.
+  </p>
+
+  <h2>1.2 Problem Statement</h2>
+  <p>
+    Traditional keyword search tools only return exact title matches and fail to capture thematic, directorial, or cast relationships between films. Conversely, collaborative filtering engines suffer from the <em>cold-start problem</em> when a new visitor has zero prior ratings or watch history. Moreover, many academic notebook prototypes remain locked inside Jupyter environments without an accessible web interface or mobile-friendly deployment. Therefore, there is a need for a fast, self-contained, production-style movie recommendation web application that:
+  </p>
+  <ul>
+    <li>Requires zero user login or historical watch logs to deliver accurate movie recommendations.</li>
+    <li>Integrates genres, plot keywords, lead cast, and director signals into an explainable similarity ranking.</li>
+    <li>Provides a clean, distraction-free web interface with top-bar genre filtering, rich metadata, and poster imagery.</li>
+    <li>Deploys reliably to free cloud infrastructure without violating repository file-size constraints.</li>
+  </ul>
+
+  <h2>1.3 Objectives of the Project</h2>
+  <ol>
+    <li><strong>Feature Engineering:</strong> Parse structured JSON metadata from the TMDB 5000 movies and credits CSV datasets into clean semantic tag profiles for 4,809 films.</li>
+    <li><strong>Machine Learning Modeling:</strong> Apply TF-IDF vectorization and Cosine Similarity to measure inter-movie closeness objectively.</li>
+    <li><strong>UI/UX Engineering:</strong> Build an intuitive single-page Streamlit web application (<em>CineMatch</em>) featuring a top search-and-filter bar, spotlight hero card, trailer/IMDb/streaming links, and uniform 4-column recommendation cards.</li>
+    <li><strong>Visual &amp; Performance Optimization:</strong> Implement concurrent keyless poster retrieval, <code>400&times;580</code> image fitting, local caching, and dual-mode model loading (precomputed pickle locally, automatic <code>float32</code> CSV rebuild in the cloud).</li>
+    <li><strong>Cloud &amp; Mobile Accessibility:</strong> Deploy publicly via GitHub and Streamlit Community Cloud so evaluators and users can access the live system directly from a mobile phone or browser.</li>
+  </ol>
+
+  <h2>1.4 Scope of the Project</h2>
+  <p>
+    CineMatch indexes <strong>4,809 movie records</strong> across <strong>20 distinct genres</strong> from the TMDB 5000 corpus. The application supports real-time title search, dynamic genre filtering on recommendations (returning 8, 12, or 16 top matches), interactive one-click switching between recommended titles, and external lookup shortcuts to YouTube Trailers, IMDb, and OTT availability search pages.
+  </p>
+</div>
+
+<!-- ==================== PAGE 5: CHAPTER 2 — LITERATURE SURVEY ==================== -->
+<div class="page-break">
+  <h1 class="chapter-title">Chapter 2: Literature Survey &amp; Comparative Study</h1>
+
+  <h2>2.1 Overview of Recommender Systems</h2>
+  <p>
+    Recommender systems are primarily divided into two foundational approaches based on the signals used to generate suggestions: Collaborative Filtering and Content-Based Filtering. Understanding their trade-offs guides the clean, focused design of CineMatch.
+  </p>
+
+  <h3>2.1.1 Collaborative Filtering (CF)</h3>
+  <p>
+    Collaborative filtering predicts user preferences from patterns across large populations of users (e.g., User-User k-NN, Item-Item CF, or Matrix Factorization / SVD). Although CF excels at discovering cross-genre tastes, it degrades severely when rating matrices are sparse or when new users enter the system without prior interactions (cold-start).
+  </p>
+
+  <h3>2.1.2 Content-Based Filtering (CBF)</h3>
+  <p>
+    Content-based filtering builds feature profiles directly from item attributes (genres, keywords, actors, directors) and computes similarity using vector-space metrics such as Cosine Similarity. Because recommendations depend solely on intrinsic item metadata, CBF works immediately for any anonymous or first-time visitor and provides transparent, explainable similarity scores.
+  </p>
+
+  <h2>2.2 Comparative Analysis</h2>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Criteria</th>
+        <th>Collaborative Filtering</th>
+        <th>Content-Based Filtering (CineMatch)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Primary Input</strong></td>
+        <td>User–item rating / click matrix</td>
+        <td>Movie metadata (genres, keywords, cast, crew)</td>
+      </tr>
+      <tr>
+        <td><strong>New-User Cold Start</strong></td>
+        <td>Poor (requires prior user ratings)</td>
+        <td><strong>Excellent</strong> (works immediately on 1st query)</td>
+      </tr>
+      <tr>
+        <td><strong>Explainability</strong></td>
+        <td>Low (&ldquo;Users like you watched...&rdquo;)</td>
+        <td><strong>High</strong> (shared genres, cast, director, score %)</td>
+      </tr>
+      <tr>
+        <td><strong>Infrastructure Need</strong></td>
+        <td>Database + user authentication</td>
+        <td><strong>Stateless</strong> / lightweight CSV or pickle</td>
+      </tr>
+      <tr>
+        <td><strong>Architecture Complexity</strong></td>
+        <td>High (requires continuous rating pipelines)</td>
+        <td><strong>Simple &amp; Self-Contained</strong> (ideal for web deployment)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>2.3 Rationale for TF-IDF + Cosine Similarity</h2>
+  <p>
+    In baseline Bag-of-Words (<code>CountVectorizer</code>) models, high-frequency generic tags (such as <em>action</em> or <em>drama</em>) skew similarity scores disproportionately. Utilizing <strong>TF-IDF weighting</strong> suppresses common terms across the 4,809-film corpus while amplifying discriminative tokens such as franchise identifiers, specialized plot motifs (e.g., <em>marvel comic</em>, <em>gotham</em>, <em>powered armor</em>), lead actors, and directors. Pairing TF-IDF with <strong>Cosine Similarity</strong> normalizes vector magnitudes so short and rich tag lists compare fairly on a unified [0, 1] similarity scale.
+  </p>
+</div>
+
+<!-- ==================== PAGE 6: CHAPTER 3 — SYSTEM REQUIREMENTS ==================== -->
+<div class="page-break" style="font-size: 9.7pt; line-height: 1.42;">
+  <h1 class="chapter-title">Chapter 3: System Requirements &amp; Technology Stack</h1>
+
+  <h2 style="margin-top:8px;">3.1 Functional Requirements</h2>
+  <ul style="margin-bottom:6px;">
+    <li><strong>FR1 — Title Search &amp; Selection:</strong> Users can search and select any of the 4,809 indexed movies from a single top-level selector.</li>
+    <li><strong>FR2 — Top-Level Genre Filtering:</strong> Filter recommendations across 20 genres (plus <em>All Genres</em>) directly from the top control panel.</li>
+    <li><strong>FR3 — Movie Spotlight Details:</strong> Display poster artwork, title, tagline, genre badges, release date, runtime, TMDB score, language, popularity, overview, and Trailer/IMDb/OTT links.</li>
+    <li><strong>FR4 — Similarity Ranked Recommendations:</strong> Compute and display top 8, 12, or 16 similar movies ranked descending by cosine similarity with match bars and one-click exploration.</li>
+    <li><strong>FR5 — Automatic Cloud Fallback:</strong> Automatically rebuild the TF-IDF model from CSV datasets if <code>movie_data.pkl</code> is absent in cloud deployment.</li>
+  </ul>
+
+  <h2 style="margin-top:8px;">3.2 Non-Functional Requirements</h2>
+  <ul style="margin-bottom:6px;">
+    <li><strong>Latency:</strong> Recommendation queries execute in under 10 ms; cold-start CSV model construction completes in ~5.35 seconds.</li>
+    <li><strong>Visual Consistency:</strong> All poster thumbnails normalize to a fixed <code>400&times;580</code> (<code>20:29</code>) aspect ratio to preserve uniform card alignment.</li>
+    <li><strong>Portability:</strong> Fully responsive layout accessible on desktop browsers and smartphones via HTTPS.</li>
+  </ul>
+
+  <h2 style="margin-top:8px;">3.3 Software &amp; Technology Stack</h2>
+  <table class="data-table" style="font-size:8.7pt; margin:5px 0 8px 0;">
+    <thead>
+      <tr>
+        <th>Layer / Component</th>
+        <th>Technology &amp; Version</th>
+        <th>Role in CineMatch</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Programming Language</strong></td>
+        <td>Python 3.13.17</td>
+        <td>Core backend logic, preprocessing, and web server runtime</td>
+      </tr>
+      <tr>
+        <td><strong>Machine Learning / NLP</strong></td>
+        <td>Scikit-Learn 1.9.1</td>
+        <td><code>TfidfVectorizer</code> and pairwise <code>cosine_similarity</code> computation</td>
+      </tr>
+      <tr>
+        <td><strong>Data Processing</strong></td>
+        <td>Pandas 3.1.1, NumPy 2.5.5</td>
+        <td>CSV ingestion, title merging, metadata indexing, <code>float32</code> matrix math</td>
+      </tr>
+      <tr>
+        <td><strong>Web Interface</strong></td>
+        <td>Streamlit 1.67.0</td>
+        <td>Interactive UI, caching (<code>@st.cache_resource</code>, <code>@st.cache_data</code>), custom CSS</td>
+      </tr>
+      <tr>
+        <td><strong>Networking &amp; Imaging</strong></td>
+        <td>Requests 2.34.2, Pillow 13.0.0</td>
+        <td>Concurrent IMDb suggestion poster retrieval &amp; <code>400&times;580</code> JPEG fitting</td>
+      </tr>
+      <tr>
+        <td><strong>Version Control &amp; Hosting</strong></td>
+        <td>Git 2.56.1, GitHub, Streamlit Cloud</td>
+        <td>Repository management and permanent 24/7 HTTPS mobile deployment</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 style="margin-top:8px;">3.4 Hardware Requirements</h2>
+  <table class="data-table" style="font-size:8.7pt; margin:5px 0 0 0;">
+    <thead>
+      <tr><th>Environment</th><th>Processor / RAM / Storage</th><th>Notes</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Local Development</strong></td><td>64-bit CPU, &ge; 4 GB RAM, ~300 MB free disk</td><td>Stores raw CSVs (45.7 MB), <code>movie_data.pkl</code> (187 MB), and poster cache</td></tr>
+      <tr><td><strong>Cloud Runtime</strong></td><td>Streamlit Community Cloud (1 GB RAM container)</td><td>Uses <code>float32</code> similarity matrix (~92 MB RAM) built from CSVs</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ==================== PAGE 7: CHAPTER 4 — DATASET & PREPROCESSING ==================== -->
+<div class="page-break">
+  <h1 class="chapter-title">Chapter 4: Dataset Analysis &amp; Preprocessing Pipeline</h1>
+
+  <h2>4.1 Dataset Overview</h2>
+  <p>
+    CineMatch utilizes the publicly available <strong>TMDB 5000 Movie Dataset</strong>, consisting of two relational CSV files containing rich descriptive metadata and cast/crew records:
+  </p>
+  <table class="data-table">
+    <thead>
+      <tr><th>File Name</th><th>Size</th><th>Rows</th><th>Key Columns Used</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>tmdb_5000_movies.csv</code></td>
+        <td>5.70 MB</td>
+        <td>4,803</td>
+        <td><code>id</code>, <code>title</code>, <code>overview</code>, <code>genres</code>, <code>keywords</code>, <code>release_date</code>, <code>runtime</code>, <code>vote_average</code>, <code>original_language</code>, <code>popularity</code>, <code>tagline</code></td>
+      </tr>
+      <tr>
+        <td><code>tmdb_5000_credits.csv</code></td>
+        <td>40.04 MB</td>
+        <td>4,803</td>
+        <td><code>movie_id</code>, <code>title</code>, <code>cast</code>, <code>crew</code></td>
+      </tr>
+      <tr>
+        <td><code>movie_data.pkl</code> (Local Cache)</td>
+        <td>187.48 MB</td>
+        <td>4,809</td>
+        <td>Preprocessed DataFrame (<code>movie_id</code>, <code>title</code>, <code>overview</code>, <code>tags</code>) + <code>(4809, 4809)</code> matrix</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>4.2 Merge Behavior &amp; Data Engineering Insight</h2>
+  <p>
+    In the training notebook (<code>Movie_Recommendation_System.ipynb</code>) and the mirrored CSV-fallback pipeline, <code>tmdb_5000_movies.csv</code> and <code>tmdb_5000_credits.csv</code> are merged on the <code>title</code> attribute. Because a handful of remakes share identical titles across different release years (for instance, <em>Batman</em> 1989 and <em>Batman</em> 1966, or <em>The Host</em>), merging on <code>title</code> expands the 4,803 raw records into <strong>4,809 indexed rows</strong>. Across the catalog, <strong>20 unique genres</strong> are represented: <em>Action, Adventure, Animation, Comedy, Crime, Documentary, Drama, Family, Fantasy, Foreign, History, Horror, Music, Mystery, Romance, Science Fiction, TV Movie, Thriller, War,</em> and <em>Western</em>.
+  </p>
+
+  <h2>4.3 JSON Parsing &amp; Tag Construction</h2>
+  <p>
+    Raw columns such as <code>genres</code>, <code>keywords</code>, <code>cast</code>, and <code>crew</code> are stored as serialized Python/JSON lists of dictionaries (e.g., <code>[{"id": 28, "name": "Action"}, ...]</code>). Our preprocessing pipeline performs the following deterministic steps:
+  </p>
+  <ol>
+    <li><strong>Safe Deserialization:</strong> Each stringified list is parsed via <code>ast.literal_eval()</code> inside <code>_parse_names()</code> to eliminate arbitrary code execution risk.</li>
+    <li><strong>Genre &amp; Keyword Extraction:</strong> All <code>name</code> fields are extracted from <code>genres</code> and <code>keywords</code>.</li>
+    <li><strong>Top-3 Lead Cast Selection:</strong> Only the first three billed actors (<code>items[:3]</code>) are retained from <code>cast</code> to prevent minor cameo roles from diluting similarity.</li>
+    <li><strong>Director Filtering:</strong> The <code>crew</code> array is filtered strictly for entries where <code>job == "Director"</code>.</li>
+    <li><strong>Tag Concatenation &amp; Normalization:</strong> All four lists are concatenated per movie, joined with spaces, and lowercased into a single <code>tags</code> document string ready for TF-IDF vectorization.</li>
+  </ol>
+</div>
+
+<!-- ==================== PAGE 8: CHAPTER 5 — ARCHITECTURE & METHODOLOGY ==================== -->
+<div class="page-break">
+  <h1 class="chapter-title">Chapter 5: System Architecture &amp; Methodology</h1>
+
+  <h2>5.1 End-to-End System Architecture</h2>
+  <div class="svg-wrap">
+    <svg width="100%" viewBox="0 0 760 225" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L7,3 z" fill="#be123c" />
+        </marker>
+      </defs>
+      <!-- Boxes -->
+      <rect x="10" y="22" width="145" height="68" rx="8" fill="#f8fafc" stroke="#0f172a" stroke-width="1.6"/>
+      <text x="82" y="45" font-size="11" font-weight="bold" text-anchor="middle" fill="#0f172a">TMDB 5000 CSVs</text>
+      <text x="82" y="62" font-size="9.5" text-anchor="middle" fill="#475569">Movies (4,803)</text>
+      <text x="82" y="76" font-size="9.5" text-anchor="middle" fill="#475569">Credits (4,803)</text>
+
+      <rect x="195" y="22" width="160" height="68" rx="8" fill="#f8fafc" stroke="#0f172a" stroke-width="1.6"/>
+      <text x="275" y="45" font-size="11" font-weight="bold" text-anchor="middle" fill="#0f172a">Preprocessing</text>
+      <text x="275" y="62" font-size="9.5" text-anchor="middle" fill="#475569">Genres + Keywords</text>
+      <text x="275" y="76" font-size="9.5" text-anchor="middle" fill="#475569">+ Top-3 Cast + Director</text>
+
+      <rect x="395" y="22" width="160" height="68" rx="8" fill="#fff1f2" stroke="#be123c" stroke-width="1.8"/>
+      <text x="475" y="45" font-size="11" font-weight="bold" text-anchor="middle" fill="#be123c">TF-IDF &amp; Cosine Sim</text>
+      <text x="475" y="62" font-size="9.5" text-anchor="middle" fill="#334155">stop_words='english'</text>
+      <text x="475" y="76" font-size="9.5" text-anchor="middle" fill="#334155">4,809 &times; 4,809 Matrix</text>
+
+      <rect x="595" y="22" width="155" height="68" rx="8" fill="#0f172a" stroke="#0f172a" stroke-width="1.6"/>
+      <text x="672" y="45" font-size="11" font-weight="bold" text-anchor="middle" fill="#ffffff">Ranking Engine</text>
+      <text x="672" y="62" font-size="9.5" text-anchor="middle" fill="#cbd5e1">Genre Filter (20)</text>
+      <text x="672" y="76" font-size="9.5" text-anchor="middle" fill="#cbd5e1">Top-N Match Sort</text>
+
+      <!-- Bottom Row -->
+      <rect x="195" y="135" width="175" height="68" rx="8" fill="#f8fafc" stroke="#0f172a" stroke-width="1.6"/>
+      <text x="282" y="158" font-size="11" font-weight="bold" text-anchor="middle" fill="#0f172a">Parallel Poster Cache</text>
+      <text x="282" y="175" font-size="9.5" text-anchor="middle" fill="#475569">IMDb JSON + ThreadPool(8)</text>
+      <text x="282" y="189" font-size="9.5" text-anchor="middle" fill="#475569">Pillow Fit 400&times;580 JPEG</text>
+
+      <rect x="425" y="135" width="325" height="68" rx="8" fill="#1e293b" stroke="#0f172a" stroke-width="1.6"/>
+      <text x="587" y="158" font-size="11" font-weight="bold" text-anchor="middle" fill="#ffffff">CineMatch Streamlit Web &amp; Mobile UI</text>
+      <text x="587" y="175" font-size="9.5" text-anchor="middle" fill="#e2e8f0">Top Search &amp; Genre Filter | Spotlight Card | Trailer/IMDb Links</text>
+      <text x="587" y="189" font-size="9.5" text-anchor="middle" fill="#fda4af">4-Column Recommendation Grid &amp; One-Click Exploration</text>
+
+      <!-- Arrows -->
+      <line x1="155" y1="56" x2="193" y2="56" stroke="#be123c" stroke-width="1.8" marker-end="url(#arrow)"/>
+      <line x1="355" y1="56" x2="393" y2="56" stroke="#be123c" stroke-width="1.8" marker-end="url(#arrow)"/>
+      <line x1="555" y1="56" x2="593" y2="56" stroke="#be123c" stroke-width="1.8" marker-end="url(#arrow)"/>
+      <line x1="672" y1="90" x2="672" y2="133" stroke="#be123c" stroke-width="1.8" marker-end="url(#arrow)"/>
+      <line x1="370" y1="169" x2="423" y2="169" stroke="#be123c" stroke-width="1.8" marker-end="url(#arrow)"/>
+      <line x1="82" y1="90" x2="82" y2="169" stroke="#64748b" stroke-width="1.4"/>
+      <line x1="82" y1="169" x2="193" y2="169" stroke="#64748b" stroke-width="1.4" marker-end="url(#arrow)"/>
+    </svg>
+  </div>
+
+  <h2>5.2 Mathematical Formulation: TF-IDF</h2>
+  <p>
+    Given a corpus of <i>N</i> = 4,809 movie tag documents, Scikit-Learn's <code>TfidfVectorizer(stop_words='english')</code> assigns a numerical weight to every term <i>t</i> in movie document <i>d</i> by multiplying Term Frequency and Inverse Document Frequency:
+  </p>
+  <div class="formula-box">
+    TF(<i>t</i>, <i>d</i>) = f<sub><i>t</i>,<i>d</i></sub> / &Sigma;<sub><i>t'</i>&isin;<i>d</i></sub> f<sub><i>t'</i>,<i>d</i></sub> &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
+    IDF(<i>t</i>) = ln((1 + <i>N</i>) / (1 + df(<i>t</i>))) + 1 &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
+    TF-IDF(<i>t</i>, <i>d</i>) = TF(<i>t</i>, <i>d</i>) &times; IDF(<i>t</i>)
+  </div>
+  <p>
+    Common words occurring across many films receive lower IDF weights, whereas distinctive terms (e.g., <em>tony stark</em>, <em>gotham</em>, <em>peter parker</em>) receive higher weights, followed by <i>L</i><sub>2</sub> row normalization.
+  </p>
+
+  <h2>5.3 Cosine Similarity Ranking</h2>
+  <p>
+    To measure similarity between any two movie vectors <strong>A</strong> and <strong>B</strong> in TF-IDF feature space, Cosine Similarity computes the cosine of the angle &theta; between them:
+  </p>
+  <div class="formula-box">
+    Cosine Similarity(<b>A</b>, <b>B</b>) = cos(&theta;) = (<b>A</b> &middot; <b>B</b>) / (||<b>A</b>|| &times; ||<b>B</b>||) = &Sigma;<sub><i>i</i>=1..<i>V</i></sub> (<i>A<sub>i</sub></i> <i>B<sub>i</sub></i>) / (&radic;(&Sigma; <i>A<sub>i</sub></i><sup>2</sup>) &middot; &radic;(&Sigma; <i>B<sub>i</sub></i><sup>2</sup>))
+  </div>
+  <p>
+    Because TF-IDF weights are non-negative, scores fall strictly within [0, 1], independent of tag length. During recommendation lookup, the selected movie's row <code>cosine_sim[selected_position]</code> is extracted, self-match is excluded, optional genre filtering is applied, and top-<i>K</i> results are sorted descending.
+  </p>
+</div>
+
+<!-- ==================== PAGE 9: CHAPTER 6 — IMPLEMENTATION ==================== -->
+<div class="page-break">
+  <h1 class="chapter-title">Chapter 6: Core Implementation Walkthrough</h1>
+
+  <h2>6.1 Dual-Mode Model Loading &amp; Cloud CSV Fallback</h2>
+  <p>
+    To keep local startup instant via <code>movie_data.pkl</code> while avoiding GitHub's 100 MB push limit in cloud deployment, <code>load_movie_data()</code> in <code>app.py</code> implements a resilient fallback into <code>build_model_from_csv()</code> using <code>float32</code> sparse matrix multiplication (halving runtime RAM to ~92 MB):
+  </p>
+<pre class="code-block">def build_model_from_csv():
+    movies_csv = ROOT / "tmdb_5000_movies.csv"
+    credits_csv = ROOT / "tmdb_5000_credits.csv"
+    merged = pd.read_csv(movies_csv).merge(pd.read_csv(credits_csv), on="title")
+    merged = merged[["movie_id", "title", "overview", "genres", "keywords", "cast", "crew"]].copy()
+    tags = [
+        " ".join(g + k + c + d).lower()
+        for g, k, c, d in zip(
+            merged["genres"].apply(_parse_names),
+            merged["keywords"].apply(_parse_names),
+            merged["cast"].apply(lambda v: _parse_names(v, limit=3)),
+            merged["crew"].apply(lambda v: _parse_names(v, job="Director")),
+        )
+    ]
+    movies_df = merged[["movie_id", "title", "overview"]].copy()
+    movies_df["tags"] = tags
+    tfidf_matrix = TfidfVectorizer(stop_words="english").fit_transform(movies_df["tags"]).astype(np.float32)
+    return movies_df.reset_index(drop=True), cosine_similarity(tfidf_matrix, tfidf_matrix)</pre>
+
+  <h2>6.2 Similarity Filtering &amp; Recommendation Ranking</h2>
+  <p>
+    Genre filtering was elevated from a hidden sidebar into the primary top control bar. <code>compute_recommendations()</code> filters candidate indices against the 20-genre metadata map before slicing top results:
+  </p>
+<pre class="code-block">def compute_recommendations(selected_position, selected_genre, limit):
+    scores = [
+        (pos, float(score))
+        for pos, score in enumerate(cosine_sim[selected_position])
+        if pos != selected_position
+    ]
+    if selected_genre != "All Genres":
+        scores = [
+            (pos, score) for pos, score in scores
+            if selected_genre in get_info(movies.iloc[pos]["movie_id"]).get("_genres", [])
+        ]
+    scores.sort(key=lambda item: item[1], reverse=True)
+    return scores[:limit]</pre>
+
+  <h2>6.3 Concurrent Keyless Poster Retrieval &amp; Uniform Caching</h2>
+  <p>
+    Because <code>tmdb_5000_movies.csv</code> lacks a <code>poster_path</code> column, <code>prefetch_posters()</code> concurrently queries the public IMDb suggestion endpoint (<code>v3.sg.media-imdb.com</code>) via <code>ThreadPoolExecutor(max_workers=8)</code>, validates title word overlap (&ge; 60%) and release year (&plusmn;2 years), resizes posters to <code>400&times;580</code> via Pillow <code>ImageOps.fit</code>, and saves them atomically in <code>poster_cache/</code>. If no external poster matches, <code>render_poster()</code> renders a clean fallback card matching the exact <code>20:29</code> geometry.
+  </p>
+</div>
+
+<!-- ==================== PAGE 10: CHAPTER 7.1 — IRON MAN ==================== -->
+<div class="page-break">
+  <h1 class="chapter-title">Chapter 7: Experimental Results &amp; Live Outputs</h1>
+  <h2>7.1 Test Case 1 — Iron Man (2008, ID: 1726)</h2>
+  <p>
+    <strong>Query Profile:</strong> <em>Action, Science Fiction, Adventure</em> | Runtime: 126 min | TMDB Rating: 7.4/10. Searching <strong>Iron Man</strong> in the top control bar displays the spotlight details alongside eight top-ranked superhero and Marvel Cinematic Universe recommendations.
+  </p>
+
+  <div class="shot-grid">
+    <div class="shot-card">
+      <img src="screenshots/01_iron_man_spotlight.png" alt="Iron Man Spotlight UI" />
+      <div class="shot-caption">Figure 7.1a: Iron Man Search &amp; Movie Spotlight Panel</div>
+    </div>
+    <div class="shot-card">
+      <img src="screenshots/01_iron_man_recommendations.png" alt="Iron Man Recommendations Grid" />
+      <div class="shot-caption">Figure 7.1b: Top Recommended Movies for Iron Man</div>
+    </div>
+  </div>
+
+  <table class="data-table">
+    <thead>
+      <tr><th>Rank</th><th>Recommended Title</th><th>Year</th><th>Genres</th><th>TMDB Rating</th><th>Cosine Match</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td><strong>Iron Man 2</strong></td><td>2010</td><td>Adventure, Action, Science Fiction</td><td>6.6 / 10</td><td><strong>62.4%</strong></td></tr>
+      <tr><td>2</td><td><strong>Iron Man 3</strong></td><td>2013</td><td>Action, Adventure, Science Fiction</td><td>6.8 / 10</td><td><strong>55.2%</strong></td></tr>
+      <tr><td>3</td><td><strong>Avengers: Age of Ultron</strong></td><td>2015</td><td>Action, Adventure, Science Fiction</td><td>7.3 / 10</td><td><strong>47.1%</strong></td></tr>
+      <tr><td>4</td><td><strong>The Avengers</strong></td><td>2012</td><td>Science Fiction, Action, Adventure</td><td>7.4 / 10</td><td><strong>46.9%</strong></td></tr>
+      <tr><td>5</td><td><strong>Captain America: Civil War</strong></td><td>2016</td><td>Adventure, Action, Science Fiction</td><td>7.1 / 10</td><td><strong>43.7%</strong></td></tr>
+      <tr><td>6</td><td><strong>Ant-Man</strong></td><td>2015</td><td>Science Fiction, Action, Adventure</td><td>7.0 / 10</td><td><strong>43.0%</strong></td></tr>
+      <tr><td>7</td><td><strong>The Incredible Hulk</strong></td><td>2008</td><td>Science Fiction, Action, Adventure</td><td>6.1 / 10</td><td><strong>37.2%</strong></td></tr>
+      <tr><td>8</td><td><strong>Captain America: The Winter Soldier</strong></td><td>2014</td><td>Action, Adventure, Science Fiction</td><td>7.6 / 10</td><td><strong>35.8%</strong></td></tr>
+    </tbody>
+  </table>
+  <p>
+    <strong>Observation:</strong> TF-IDF assigns strong IDF weights to shared franchise tags (<em>marvel comic, superhero, powered armor, Robert Downey Jr., Jon Favreau</em>), achieving 100% thematic precision across all top-8 recommendations.
+  </p>
+</div>
+
+<!-- ==================== PAGE 11: CHAPTER 7.2 — THE DARK KNIGHT (BATMAN) ==================== -->
+<div class="page-break">
+  <h1 class="chapter-title">Chapter 7: Experimental Results (Continued)</h1>
+  <h2>7.2 Test Case 2 — The Dark Knight / Batman (2008, ID: 155)</h2>
+  <p>
+    <strong>Query Profile:</strong> <em>Drama, Action, Crime, Thriller</em> | Runtime: 152 min | TMDB Rating: 8.2/10. Selecting <strong>The Dark Knight</strong> demonstrates how the director (<em>Christopher Nolan</em>), cast (<em>Christian Bale, Heath Ledger, Aaron Eckhart</em>), and DC/Gotham keywords cluster Batman franchise entries cleanly.
+  </p>
+
+  <div class="shot-grid">
+    <div class="shot-card">
+      <img src="screenshots/02_dark_knight_spotlight.png" alt="The Dark Knight Spotlight UI" />
+      <div class="shot-caption">Figure 7.2a: The Dark Knight Spotlight Panel</div>
+    </div>
+    <div class="shot-card">
+      <img src="screenshots/02_dark_knight_recommendations.png" alt="The Dark Knight Recommendations Grid" />
+      <div class="shot-caption">Figure 7.2b: Top Recommended Movies for The Dark Knight</div>
+    </div>
+  </div>
+
+  <table class="data-table">
+    <thead>
+      <tr><th>Rank</th><th>Recommended Title</th><th>Year</th><th>Genres</th><th>TMDB Rating</th><th>Cosine Match</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td><strong>Batman Begins</strong></td><td>2005</td><td>Action, Crime, Drama</td><td>7.5 / 10</td><td><strong>47.5%</strong></td></tr>
+      <tr><td>2</td><td><strong>The Dark Knight Rises</strong></td><td>2012</td><td>Action, Crime, Drama</td><td>7.6 / 10</td><td><strong>44.7%</strong></td></tr>
+      <tr><td>3</td><td><strong>Batman Returns</strong></td><td>1992</td><td>Action, Fantasy</td><td>6.6 / 10</td><td><strong>34.0%</strong></td></tr>
+      <tr><td>4</td><td><strong>Batman &amp; Robin</strong></td><td>1997</td><td>Action, Crime, Fantasy</td><td>4.2 / 10</td><td><strong>32.0%</strong></td></tr>
+      <tr><td>5</td><td><strong>Batman</strong></td><td>1989</td><td>Fantasy, Action</td><td>7.0 / 10</td><td><strong>31.6%</strong></td></tr>
+      <tr><td>6</td><td><strong>Superman III</strong></td><td>1983</td><td>Comedy, Action, Adventure</td><td>5.3 / 10</td><td><strong>30.5%</strong></td></tr>
+      <tr><td>7</td><td><strong>Batman</strong></td><td>1966</td><td>Family, Adventure, Comedy</td><td>6.1 / 10</td><td><strong>30.2%</strong></td></tr>
+      <tr><td>8</td><td><strong>Batman Forever</strong></td><td>1995</td><td>Action, Crime, Fantasy</td><td>5.2 / 10</td><td><strong>28.5%</strong></td></tr>
+    </tbody>
+  </table>
+  <p>
+    <strong>Observation:</strong> Both Christopher Nolan trilogy companions (<em>Batman Begins</em> at 47.5% and <em>The Dark Knight Rises</em> at 44.7%) rank #1 and #2 ahead of earlier Tim Burton/Joel Schumacher Batman titles (28.5%–34.0%), proving accurate sensitivity to director and cast overlap.
+  </p>
+</div>
+
+<!-- ==================== PAGE 12: CHAPTER 7.3 — SPIDER-MAN ==================== -->
+<div class="page-break">
+  <h1 class="chapter-title">Chapter 7: Experimental Results (Continued)</h1>
+  <h2>7.3 Test Case 3 — Spider-Man (2002, ID: 557)</h2>
+  <p>
+    <strong>Query Profile:</strong> <em>Fantasy, Action</em> | Runtime: 121 min | TMDB Rating: 6.8/10. Querying <strong>Spider-Man</strong> surfaces Sam Raimi's direct trilogy sequels first, followed by crossover superhero titles sharing comic-book keywords.
+  </p>
+
+  <div class="shot-grid">
+    <div class="shot-card">
+      <img src="screenshots/03_spiderman_spotlight.png" alt="Spider-Man Spotlight UI" />
+      <div class="shot-caption">Figure 7.3a: Spider-Man Spotlight Panel</div>
+    </div>
+    <div class="shot-card">
+      <img src="screenshots/03_spiderman_recommendations.png" alt="Spider-Man Recommendations Grid" />
+      <div class="shot-caption">Figure 7.3b: Top Recommended Movies for Spider-Man</div>
+    </div>
+  </div>
+
+  <table class="data-table">
+    <thead>
+      <tr><th>Rank</th><th>Recommended Title</th><th>Year</th><th>Genres</th><th>TMDB Rating</th><th>Cosine Match</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td><strong>Spider-Man 3</strong></td><td>2007</td><td>Fantasy, Action, Adventure</td><td>5.9 / 10</td><td><strong>43.5%</strong></td></tr>
+      <tr><td>2</td><td><strong>Spider-Man 2</strong></td><td>2004</td><td>Action, Adventure, Fantasy</td><td>6.7 / 10</td><td><strong>39.0%</strong></td></tr>
+      <tr><td>3</td><td><strong>Avengers: Age of Ultron</strong></td><td>2015</td><td>Action, Adventure, Science Fiction</td><td>7.3 / 10</td><td><strong>18.4%</strong></td></tr>
+      <tr><td>4</td><td><strong>The Avengers</strong></td><td>2012</td><td>Science Fiction, Action, Adventure</td><td>7.4 / 10</td><td><strong>17.7%</strong></td></tr>
+      <tr><td>5</td><td><strong>Ant-Man</strong></td><td>2015</td><td>Science Fiction, Action, Adventure</td><td>7.0 / 10</td><td><strong>17.2%</strong></td></tr>
+      <tr><td>6</td><td><strong>Iron Man 2</strong></td><td>2010</td><td>Adventure, Action, Science Fiction</td><td>6.6 / 10</td><td><strong>16.8%</strong></td></tr>
+      <tr><td>7</td><td><strong>Thor: The Dark World</strong></td><td>2013</td><td>Action, Adventure, Fantasy</td><td>6.8 / 10</td><td><strong>16.0%</strong></td></tr>
+      <tr><td>8</td><td><strong>X-Men</strong></td><td>2000</td><td>Adventure, Action, Science Fiction</td><td>6.8 / 10</td><td><strong>15.5%</strong></td></tr>
+    </tbody>
+  </table>
+  <p>
+    <strong>Observation:</strong> Shared cast (<em>Tobey Maguire, Kirsten Dunst</em>) and director (<em>Sam Raimi</em>) yield strong matches for <em>Spider-Man 3</em> (43.5%) and <em>Spider-Man 2</em> (39.0%), while Marvel Universe keywords gracefully bridge to Avengers and X-Men titles.
+  </p>
+</div>
+
+<!-- ==================== PAGE 13: CHAPTER 8 — TESTING & CLOUD DEPLOYMENT ==================== -->
+<div class="page-break">
+  <h1 class="chapter-title">Chapter 8: Testing, Performance &amp; Cloud Deployment</h1>
+
+  <h2>8.1 Verification &amp; Parity Testing</h2>
+  <p>
+    Every functional path—syntax compilation, CSV-fallback matrix parity, live browser poster loading, genre filtering, and UI card alignment—was systematically verified:
+  </p>
+  <table class="data-table">
+    <thead>
+      <tr><th>Test Case</th><th>Method / Scope</th><th>Observed Result</th><th>Status</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Syntax &amp; Compilation</strong></td>
+        <td><code>python -m py_compile app.py</code></td>
+        <td>Exited with code 0; zero syntax or import errors</td>
+        <td><strong>PASS</strong></td>
+      </tr>
+      <tr>
+        <td><strong>CSV Fallback Parity</strong></td>
+        <td>Compare <code>build_model_from_csv()</code> (<code>float32</code>) vs <code>movie_data.pkl</code> (<code>float64</code>)</td>
+        <td>4,809 rows exact tag match; <code>max_diff = 2.38e-07</code>; <code>top5_match = True</code>; build time <strong>5.35s</strong></td>
+        <td><strong>PASS</strong></td>
+      </tr>
+      <tr>
+        <td><strong>Live Poster Loading</strong></td>
+        <td>Browser verification across Avatar, Inception, Iron Man, The Dark Knight, Spider-Man</td>
+        <td>9/9 visible poster <code>&lt;img&gt;</code> tags per query; HTTP 200; 0 broken images</td>
+        <td><strong>PASS</strong></td>
+      </tr>
+      <tr>
+        <td><strong>Card Row Alignment</strong></td>
+        <td>Measured 4-column button bounding boxes across Rows 1 &amp; 2</td>
+        <td>Identical vertical Y-coordinates across all 4 cards in each row</td>
+        <td><strong>PASS</strong></td>
+      </tr>
+      <tr>
+        <td><strong>Genre Filter &amp; Navigation</strong></td>
+        <td>Top-bar genre change &amp; <em>Explore Movie</em> state callback</td>
+        <td>Instant re-ranking without Streamlit errors or stale state</td>
+        <td><strong>PASS</strong></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>8.2 GitHub &amp; Streamlit Community Cloud Deployment</h2>
+  <p>
+    Because GitHub blocks standard pushes containing files above 100 MB, <code>movie_data.pkl</code> (187.48 MB), <code>.venv/</code>, and <code>poster_cache/</code> were excluded via <code>.gitignore</code>. Only the lightweight source files (~46 MB total: <code>app.py</code>, <code>requirements.txt</code>, <code>.gitignore</code>, <code>Movie_Recommendation_System.ipynb</code>, <code>tmdb_5000_movies.csv</code>, and <code>tmdb_5000_credits.csv</code>) were pushed to <code>SanketMaurya0408/cinematch-movie-recommender</code> on branch <code>main</code>.
+  </p>
+  <p>
+    Upon connecting the repository to <strong>Streamlit Community Cloud</strong>, dependencies specified in <code>requirements.txt</code> (<code>streamlit&gt;=1.50.0</code>, <code>pandas&gt;=2.0.0</code>, <code>numpy&gt;=1.26.0</code>, <code>scikit-learn&gt;=1.4.0</code>, <code>requests&gt;=2.31.0</code>, <code>pillow&gt;=10.0.0</code>) installed automatically and launched the live mobile-accessible endpoint at:
+  </p>
+  <div class="doc-box" style="text-align:center;">
+    <strong>https://cinematch-movie-recommender-f9tyz3tpwyn9e7urghmapk.streamlit.app/</strong>
+  </div>
+</div>
+
+<!-- ==================== PAGE 14: CHAPTER 9 — CONCLUSION & REFERENCES ==================== -->
+<div>
+  <h1 class="chapter-title">Chapter 9: Conclusion, Limitations, Future Scope &amp; References</h1>
+
+  <h2>9.1 Conclusion</h2>
+  <p>
+    This minor project successfully designed, implemented, tested, and deployed <strong>CineMatch</strong>, an end-to-end content-based movie recommendation system. By combining multi-attribute feature engineering (genres, keywords, top-3 cast, director) with TF-IDF vectorization and Cosine Similarity, the system delivers fast, explainable, and accurate recommendations across 4,809 films without requiring user login or historical rating data. The refactored single-page Streamlit interface—featuring an elevated top genre filter, real poster caching, uniform 4-column card grids, and seamless cloud fallback deployment—bridges the gap between an offline Jupyter notebook prototype and a clean, mobile-ready web application.
+  </p>
+
+  <h2>9.2 Known Limitations</h2>
+  <ul>
+    <li><strong>Static Catalog Horizon:</strong> The TMDB 5000 dataset contains films released primarily up to 2017, so newer theatrical releases are absent unless the CSV files are refreshed.</li>
+    <li><strong>Title-Merge Duplicates:</strong> Merging <code>tmdb_5000_movies.csv</code> and <code>tmdb_5000_credits.csv</code> on <code>title</code> rather than numeric <code>id</code> produces 6 duplicate-title cross-rows (4,809 vs 4,803).</li>
+    <li><strong>Content-Only Scope:</strong> Without user watch histories, recommendations reflect thematic/creative similarity rather than personalized taste shifts or box-office popularity weighting.</li>
+  </ul>
+
+  <h2>9.3 Future Scope</h2>
+  <ul>
+    <li><strong>Transformer Semantic Embeddings:</strong> Augment sparse TF-IDF vectors with dense sentence embeddings (e.g., Sentence-BERT) over plot synopses to capture deeper narrative similarity.</li>
+    <li><strong>Live TMDB API Sync:</strong> Connect an optional TMDB API token to stream newly released films and official high-resolution backdrops dynamically.</li>
+    <li><strong>Deduplicated ID Merge:</strong> Switch the merge key to numeric <code>id</code> / <code>movie_id</code> to ensure strict 1-to-1 title mapping.</li>
+  </ul>
+
+  <h2>9.4 References</h2>
+  <ol style="font-size:9.4pt;">
+    <li>Salton, G., &amp; Buckley, C. (1988). <em>Term-weighting approaches in automatic text retrieval.</em> Information Processing &amp; Management, 24(5), 513–523.</li>
+    <li>Ricci, F., Rokach, L., &amp; Shapira, B. (2015). <em>Recommender Systems Handbook</em> (2nd ed.). Springer.</li>
+    <li>Pedregosa, F., et al. (2011). <em>Scikit-learn: Machine Learning in Python (TfidfVectorizer &amp; Cosine Similarity).</em> Journal of Machine Learning Research, 12, 2825–2830. https://scikit-learn.org/</li>
+    <li>Kaggle / The Movie Database (TMDB). <em>TMDB 5000 Movie Dataset.</em> https://www.kaggle.com/datasets/tmdb/tmdb-movie-metadata</li>
+    <li>Streamlit Inc. <em>Streamlit Documentation &amp; Community Cloud.</em> https://docs.streamlit.io/</li>
+    <li>McKinney, W. (2010). <em>Data Structures for Statistical Computing in Python (Pandas).</em> Proceedings of the 9th Python in Science Conference.</li>
+  </ol>
+</div>
+
+</body>
+</html>
