@@ -361,6 +361,36 @@ def render_poster(movie_id, title, info, match_percent=None):
 # 4. RECOMMENDATION ENGINE & UI HELPERS
 # ==========================================
 
+def _safe_float(val):
+    if val is None or pd.isna(val):
+        return 0.0
+    try:
+        return float(val)
+    except (TypeError, ValueError):
+        return 0.0
+
+
+def get_genre_positions(selected_genre):
+    """Return dataset row indices matching the selected genre."""
+    if selected_genre == "All Genres":
+        return list(range(len(movies)))
+    return [
+        pos
+        for pos in range(len(movies))
+        if selected_genre in get_info(movies.iloc[pos]["movie_id"]).get("_genres", [])
+    ]
+
+
+def get_popular_movies(positions, limit):
+    """Return top movies from positions sorted by TMDB popularity."""
+    ranked = sorted(
+        positions,
+        key=lambda pos: _safe_float(get_info(movies.iloc[pos]["movie_id"]).get("popularity")),
+        reverse=True,
+    )
+    return [(pos, None) for pos in ranked[:limit]]
+
+
 def compute_recommendations(selected_position, selected_genre, limit):
     """Rank similar movies by cosine similarity and apply optional genre filtering."""
     scores = [
@@ -380,6 +410,53 @@ def compute_recommendations(selected_position, selected_genre, limit):
 
 def select_movie(position):
     st.session_state["selected_movie_position"] = int(position)
+
+
+def on_genre_change():
+    """Clear selected movie when it does not belong to the newly chosen genre."""
+    new_genre = st.session_state.get("top_genre_filter", "All Genres")
+    current_pos = st.session_state.get("selected_movie_position")
+    if new_genre == "All Genres":
+        if current_pos is None:
+            st.session_state["selected_movie_position"] = 0
+        return
+    if current_pos is not None:
+        current_genres = get_info(movies.iloc[current_pos]["movie_id"]).get("_genres", [])
+        if new_genre not in current_genres:
+            st.session_state["selected_movie_position"] = None
+
+
+def render_movie_grid(card_items):
+    """Render a uniform 4-column grid of movie recommendation or browse cards."""
+    for start in range(0, len(card_items), 4):
+        row = card_items[start:start + 4]
+        for col, (pos, similarity) in zip(st.columns(4, gap="medium"), row):
+            movie = movies.iloc[pos]
+            title = str(movie["title"])
+            mid = movie["movie_id"]
+            info = get_info(mid)
+            overview = str(movie.get("overview") or info.get("overview") or "").strip()
+            card_rating = format_rating(info.get("vote_average"))
+            year = format_year(info.get("release_date"))
+            match_pct = max(0.0, min(100.0, similarity * 100)) if similarity is not None else None
+
+            with col:
+                with st.container(border=True):
+                    render_poster(mid, title, info, match_percent=match_pct)
+                    st.markdown(f'<div class="rec-title">{html.escape(title)}</div>', unsafe_allow_html=True)
+                    st.markdown(
+                        f'<div class="rec-genres">{html.escape(" · ".join(info.get("_genres", [])[:3]) or "Genre unavailable")}</div>',
+                        unsafe_allow_html=True,
+                    )
+                    if match_pct is not None:
+                        st.progress(match_pct / 100.0)
+                        st.caption(f"Match: {match_pct:.1f}% · ★ {card_rating}" if card_rating else f"Match: {match_pct:.1f}%")
+                    else:
+                        details = [part for part in (f"★ {card_rating}" if card_rating else None, year) if part]
+                        st.caption(" · ".join(details) if details else "Feature Film")
+                    with st.expander("Synopsis"):
+                        st.write(overview or "Synopsis unavailable in the dataset.")
+                    st.button("Explore Movie", key=f"explore_{pos}", on_click=select_movie, args=(pos,), width="stretch")
 
 
 # ==========================================
@@ -403,20 +480,37 @@ st.markdown(
 )
 
 all_genres = sorted({genre for info in metadata.values() for genre in info.get("_genres", [])})
+if "top_genre_filter" not in st.session_state:
+    st.session_state["top_genre_filter"] = "All Genres"
 if "selected_movie_position" not in st.session_state:
     st.session_state["selected_movie_position"] = 0
+
+active_genre = st.session_state["top_genre_filter"]
+filtered_positions = get_genre_positions(active_genre)
+search_placeholder = (
+    f"Select a {active_genre} movie ({len(filtered_positions):,} found)..."
+    if active_genre != "All Genres"
+    else "Search and select a movie..."
+)
 
 with st.container(border=True):
     search_col, filter_col, count_col, action_col = st.columns([3.2, 2.0, 1.1, 1.4], vertical_alignment="bottom")
     with search_col:
         selected_position = st.selectbox(
             "Search and select a movie",
-            options=list(range(len(movies))),
+            options=filtered_positions,
+            index=None,
+            placeholder=search_placeholder,
             format_func=lambda pos: str(movies.iloc[pos]["title"]),
             key="selected_movie_position",
         )
     with filter_col:
-        selected_genre = st.selectbox("Filter by genre", options=["All Genres"] + all_genres, key="top_genre_filter")
+        selected_genre = st.selectbox(
+            "Filter by genre",
+            options=["All Genres"] + all_genres,
+            key="top_genre_filter",
+            on_change=on_genre_change,
+        )
     with count_col:
         result_limit = st.selectbox("Results", options=[8, 12, 16], index=0, key="recommendation_limit")
     with action_col:
@@ -427,101 +521,98 @@ with st.container(border=True):
 # 6. SELECTED MOVIE SPOTLIGHT & RECOMMENDATIONS
 # ==========================================
 
-selected_movie = movies.iloc[selected_position]
-selected_id = selected_movie["movie_id"]
-selected_info = get_info(selected_id)
-selected_title = str(selected_movie["title"])
-selected_overview = str(selected_movie.get("overview") or selected_info.get("overview") or "").strip()
+if selected_position is None:
+    browse_items = get_popular_movies(filtered_positions, result_limit)
+    prefetch_posters(
+        [(movies.iloc[pos]["movie_id"], str(movies.iloc[pos]["title"]), get_info(movies.iloc[pos]["movie_id"])) for pos, _ in browse_items]
+    )
+    heading_text = f"Popular {html.escape(selected_genre)} Movies" if selected_genre != "All Genres" else "Popular Movies"
+    st.markdown(
+        f"""
+        <div class="section-bar">
+            <h2 class="section-heading">{heading_text}</h2>
+            <span class="section-subtext">{len(filtered_positions):,} matching movies · Pick one above or click Explore Movie</span>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+    if not browse_items:
+        st.warning("No movies found for this genre.")
+    else:
+        render_movie_grid(browse_items)
+else:
+    selected_movie = movies.iloc[selected_position]
+    selected_id = selected_movie["movie_id"]
+    selected_info = get_info(selected_id)
+    selected_title = str(selected_movie["title"])
+    selected_overview = str(selected_movie.get("overview") or selected_info.get("overview") or "").strip()
 
-recommendations = compute_recommendations(selected_position, selected_genre, result_limit)
-prefetch_posters(
-    [(selected_id, selected_title, selected_info)]
-    + [(movies.iloc[pos]["movie_id"], str(movies.iloc[pos]["title"]), get_info(movies.iloc[pos]["movie_id"])) for pos, _ in recommendations]
-)
+    recommendations = compute_recommendations(selected_position, selected_genre, result_limit)
+    prefetch_posters(
+        [(selected_id, selected_title, selected_info)]
+        + [(movies.iloc[pos]["movie_id"], str(movies.iloc[pos]["title"]), get_info(movies.iloc[pos]["movie_id"])) for pos, _ in recommendations]
+    )
 
-with st.container(border=True):
-    detail_left, detail_right = st.columns([1.05, 2.75], gap="large")
-    with detail_left:
-        render_poster(selected_id, selected_title, selected_info)
+    with st.container(border=True):
+        detail_left, detail_right = st.columns([1.05, 2.75], gap="large")
+        with detail_left:
+            render_poster(selected_id, selected_title, selected_info)
 
-    with detail_right:
-        st.markdown(f'<h2 class="hero-title">{html.escape(selected_title)}</h2>', unsafe_allow_html=True)
+        with detail_right:
+            st.markdown(f'<h2 class="hero-title">{html.escape(selected_title)}</h2>', unsafe_allow_html=True)
 
-        tagline = selected_info.get("tagline")
-        if isinstance(tagline, str) and tagline.strip():
-            st.markdown(f'<p class="hero-tagline">“{html.escape(tagline.strip())}”</p>', unsafe_allow_html=True)
+            tagline = selected_info.get("tagline")
+            if isinstance(tagline, str) and tagline.strip():
+                st.markdown(f'<p class="hero-tagline">“{html.escape(tagline.strip())}”</p>', unsafe_allow_html=True)
 
-        genres = selected_info.get("_genres", [])
-        if genres:
+            genres = selected_info.get("_genres", [])
+            if genres:
+                st.markdown(
+                    '<div class="pill-row">' + "".join(f'<span class="genre-pill">{html.escape(g)}</span>' for g in genres) + "</div>",
+                    unsafe_allow_html=True,
+                )
+
+            chips = []
+            if pd.notna(selected_info.get("release_date")) and selected_info.get("release_date"):
+                chips.append(f"📅 {html.escape(str(selected_info['release_date']))}")
+            if pd.notna(selected_info.get("runtime")) and float(selected_info["runtime"] or 0) > 0:
+                chips.append(f"⏱️ {int(float(selected_info['runtime']))} min")
+            rating = format_rating(selected_info.get("vote_average"))
+            if rating:
+                chips.append(f"⭐ {rating}/10")
+            if isinstance(selected_info.get("original_language"), str) and selected_info["original_language"].strip():
+                chips.append(f"🌐 {html.escape(selected_info['original_language'].upper())}")
+            if pd.notna(selected_info.get("popularity")):
+                chips.append(f"🔥 {float(selected_info['popularity']):.1f}")
+            if chips:
+                st.markdown('<div class="meta-row">' + "".join(f'<span class="meta-chip">{c}</span>' for c in chips) + "</div>", unsafe_allow_html=True)
+
             st.markdown(
-                '<div class="pill-row">' + "".join(f'<span class="genre-pill">{html.escape(g)}</span>' for g in genres) + "</div>",
+                f'<div class="hero-overview">{html.escape(selected_overview) if selected_overview else "No synopsis available for this title."}</div>',
                 unsafe_allow_html=True,
             )
 
-        chips = []
-        if pd.notna(selected_info.get("release_date")) and selected_info.get("release_date"):
-            chips.append(f"📅 {html.escape(str(selected_info['release_date']))}")
-        if pd.notna(selected_info.get("runtime")) and float(selected_info["runtime"] or 0) > 0:
-            chips.append(f"⏱️ {int(float(selected_info['runtime']))} min")
-        rating = format_rating(selected_info.get("vote_average"))
-        if rating:
-            chips.append(f"⭐ {rating}/10")
-        if isinstance(selected_info.get("original_language"), str) and selected_info["original_language"].strip():
-            chips.append(f"🌐 {html.escape(selected_info['original_language'].upper())}")
-        if pd.notna(selected_info.get("popularity")):
-            chips.append(f"🔥 {float(selected_info['popularity']):.1f}")
-        if chips:
-            st.markdown('<div class="meta-row">' + "".join(f'<span class="meta-chip">{c}</span>' for c in chips) + "</div>", unsafe_allow_html=True)
+            encoded = urllib.parse.quote_plus(selected_title.strip())
+            c1, c2, c3 = st.columns(3)
+            c1.link_button("▶ Watch Trailer", f"https://www.youtube.com/results?search_query={encoded}+official+trailer", width="stretch")
+            c2.link_button("⭐ IMDb", f"https://www.imdb.com/find/?q={encoded}", width="stretch")
+            c3.link_button("📺 Where to Watch", f"https://www.google.com/search?q={encoded}+where+to+watch", width="stretch")
 
-        st.markdown(
-            f'<div class="hero-overview">{html.escape(selected_overview) if selected_overview else "No synopsis available for this title."}</div>',
-            unsafe_allow_html=True,
-        )
+    filter_label = f"Genre: {html.escape(selected_genre)}" if selected_genre != "All Genres" else "All Genres"
+    st.markdown(
+        f"""
+        <div class="section-bar">
+            <h2 class="section-heading">Similar Movies You Might Enjoy</h2>
+            <span class="section-subtext">Based on {html.escape(selected_title)} · {filter_label}</span>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
 
-        encoded = urllib.parse.quote_plus(selected_title.strip())
-        c1, c2, c3 = st.columns(3)
-        c1.link_button("▶ Watch Trailer", f"https://www.youtube.com/results?search_query={encoded}+official+trailer", width="stretch")
-        c2.link_button("⭐ IMDb", f"https://www.imdb.com/find/?q={encoded}", width="stretch")
-        c3.link_button("📺 Where to Watch", f"https://www.google.com/search?q={encoded}+where+to+watch", width="stretch")
-
-filter_label = f"Genre: {html.escape(selected_genre)}" if selected_genre != "All Genres" else "All Genres"
-st.markdown(
-    f"""
-    <div class="section-bar">
-        <h2 class="section-heading">Similar Movies You Might Enjoy</h2>
-        <span class="section-subtext">Based on {html.escape(selected_title)} · {filter_label}</span>
-    </div>
-    """,
-    unsafe_allow_html=True,
-)
-
-if not recommendations:
-    st.warning("No matching recommendations found for this genre filter. Try selecting 'All Genres' above.")
-else:
-    for start in range(0, len(recommendations), 4):
-        row = recommendations[start:start + 4]
-        for col, (pos, similarity) in zip(st.columns(4, gap="medium"), row):
-            movie = movies.iloc[pos]
-            title = str(movie["title"])
-            mid = movie["movie_id"]
-            info = get_info(mid)
-            overview = str(movie.get("overview") or info.get("overview") or "").strip()
-            match_pct = max(0.0, min(100.0, similarity * 100))
-            card_rating = format_rating(info.get("vote_average"))
-
-            with col:
-                with st.container(border=True):
-                    render_poster(mid, title, info, match_percent=match_pct)
-                    st.markdown(f'<div class="rec-title">{html.escape(title)}</div>', unsafe_allow_html=True)
-                    st.markdown(
-                        f'<div class="rec-genres">{html.escape(" · ".join(info.get("_genres", [])[:3]) or "Genre unavailable")}</div>',
-                        unsafe_allow_html=True,
-                    )
-                    st.progress(match_pct / 100.0)
-                    st.caption(f"Match: {match_pct:.1f}% · ★ {card_rating}" if card_rating else f"Match: {match_pct:.1f}%")
-                    with st.expander("Synopsis"):
-                        st.write(overview or "Synopsis unavailable in the dataset.")
-                    st.button("Explore Movie", key=f"explore_{pos}", on_click=select_movie, args=(pos,), width="stretch")
+    if not recommendations:
+        st.warning("No matching recommendations found for this genre filter. Try selecting 'All Genres' above.")
+    else:
+        render_movie_grid(recommendations)
 
 st.markdown(
     '<div class="site-footer">CineMatch · Content-based movie recommendations powered by TF-IDF &amp; cosine similarity</div>',

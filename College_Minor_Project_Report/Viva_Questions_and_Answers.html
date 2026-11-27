@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>CineMatch — Simple Viva Questions &amp; Answers (Thesis &amp; PPT)</title>
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 16mm 16mm 18mm 16mm;
+    @bottom-center {
+      content: "Page " counter(page) " of " counter(pages);
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 8.5pt;
+      color: #64748b;
+    }
+  }
+  body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 10pt;
+    line-height: 1.5;
+    color: #1e293b;
+    margin: 0;
+  }
+  h1 {
+    font-size: 16pt;
+    color: #0f172a;
+    border-bottom: 2.5px solid #be123c;
+    padding-bottom: 5px;
+    margin: 0 0 10px 0;
+  }
+  h2 {
+    font-size: 12pt;
+    color: #be123c;
+    margin: 14px 0 6px 0;
+    border-left: 4px solid #be123c;
+    padding-left: 8px;
+  }
+  .pitch-box {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-left: 4px solid #0f172a;
+    padding: 10px 14px;
+    border-radius: 4px;
+    margin-bottom: 12px;
+  }
+  .qa-item {
+    margin-bottom: 9px;
+    padding: 7px 10px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 5px;
+    break-inside: avoid;
+  }
+  .q { font-weight: 700; color: #0f172a; margin-bottom: 3px; }
+  .a { color: #334155; margin: 0; }
+  code { background: #f1f5f9; padding: 1px 4px; border-radius: 3px; color: #be123c; font-size: 8.8pt; }
+</style>
+</head>
+<body>
+
+<h1>CineMatch — Viva Questions &amp; Answers (For Thesis &amp; PPT)</h1>
+<p><strong>Student:</strong> Sanket Maurya &nbsp;|&nbsp; <strong>Project:</strong> CineMatch Movie Recommendation System &nbsp;|&nbsp; <strong>Live Link:</strong> https://cinematch-movie-recommender-f9tyz3tpwyn9e7urghmapk.streamlit.app/</p>
+
+<div class="pitch-box">
+  <strong>1-Minute Opening Pitch (Say This First in Your Viva):</strong><br />
+  &ldquo;Good morning Sir/Ma'am. My minor project is <strong>CineMatch</strong>, a simple Content-Based Movie Recommendation System built with Python, Scikit-Learn, and Streamlit. It covers 4,809 movies across 20 genres from the TMDB dataset. For each movie, I combined its genres, keywords, top 3 actors, and director into clean tags, converted them into numbers using TF-IDF, and used Cosine Similarity to rank the closest matches in milliseconds. The website shows real movie posters, puts the search and genre filter cleanly at the top, and is deployed live online so it even opens on a mobile phone.&rdquo;
+</div>
+
+<h2>Part A: Questions from PPT Slides 1–3 &amp; Thesis Chapters 1–4 (Idea &amp; Data)</h2>
+
+<div class="qa-item">
+  <div class="q">Q1. What does your project do in one simple sentence?</div>
+  <p class="a">When you select any movie, CineMatch immediately finds and shows similar movies with real posters and match percentages—without needing login or watch history.</p>
+</div>
+
+<div class="qa-item">
+  <div class="q">Q2. What type of recommendation system is this?</div>
+  <p class="a">It is a <strong>Content-Based Filtering</strong> system because it compares the movie's own details (genres, keywords, actors, director) instead of tracking user accounts.</p>
+</div>
+
+<div class="qa-item">
+  <div class="q">Q3. How is Content-Based Filtering different from Collaborative Filtering?</div>
+  <p class="a">Collaborative Filtering depends on ratings from many users, so it fails for brand-new users (the Cold-Start problem). Content-Based Filtering works right away on the very first click with zero user history.</p>
+</div>
+
+<div class="qa-item">
+  <div class="q">Q4. Which dataset did you use and how many movies are in it?</div>
+  <p class="a">I used the TMDB 5000 dataset (<code>tmdb_5000_movies.csv</code> and <code>tmdb_5000_credits.csv</code>). Both files have 4,803 rows, and after merging on <code>title</code>, the system indexes <strong>4,809 movies</strong> across <strong>20 genres</strong>.</p>
+</div>
+
+<div class="qa-item">
+  <div class="q">Q5. Why did 4,803 rows become 4,809 rows after merging?</div>
+  <p class="a">Because a few movies from different years share the exact same title (like <em>Batman</em> 1989 and <em>Batman</em> 1966). Merging on <code>title</code> pairs those shared titles across both files, creating 6 extra rows.</p>
+</div>
+
+<div class="qa-item">
+  <div class="q">Q6. Why did you keep only the Top 3 actors and the Director in tags?</div>
+  <p class="a">A movie's credits list has 50+ minor/background roles and technicians. Taking only the top 3 lead stars and the director keeps the strongest identity of the movie without noisy extra words.</p>
+</div>
+
+<div class="qa-item">
+  <div class="q">Q7. How did you clean the messy JSON strings inside the CSV columns?</div>
+  <p class="a">Inside <code>_parse_names()</code>, I used Python's safe <code>ast.literal_eval()</code> function to read the text list and pull out only the <code>"name"</code> words.</p>
+</div>
+
+<h2>Part B: Questions from PPT Slide 4 &amp; Thesis Chapter 5 (ML Math Made Simple)</h2>
+
+<div class="qa-item">
+  <div class="q">Q8. What is TF-IDF in simple words?</div>
+  <p class="a">TF-IDF turns movie words into numbers. It gives lower weight to very common words (like <em>action</em> or <em>drama</em>) and higher weight to rare, special words (like <em>tony stark</em>, <em>gotham</em>, or <em>jon favreau</em>).</p>
+</div>
+
+<div class="qa-item">
+  <div class="q">Q9. Why did you use TF-IDF instead of simple word counting (CountVectorizer)?</div>
+  <p class="a">Simple counting treats every word equally, so common genre words dominate. TF-IDF reduces the noise of common words so franchise themes, actors, and directors stand out clearly.</p>
+</div>
+
+<div class="qa-item">
+  <div class="q">Q10. What does stop_words='english' do?</div>
+  <p class="a">It automatically removes common English filler words like <em>"the", "and", "of", "in"</em> so they never cause false similarity between unrelated films.</p>
+</div>
+
+<div class="qa-item">
+  <div class="q">Q11. What is Cosine Similarity, and what are its minimum and maximum values here?</div>
+  <p class="a">Cosine Similarity measures the angle between two movie number lists (vectors). Because TF-IDF numbers are never negative, scores stay cleanly between <strong>0 (0% match)</strong> and <strong>1 (100% match)</strong>.</p>
+</div>
+
+<div class="qa-item">
+  <div class="q">Q12. Why use Cosine Similarity instead of Euclidean Distance?</div>
+  <p class="a">Movies can have short or long tag lists. Euclidean distance gets confused by vector length, while Cosine Similarity only checks direction/angle—so movies compare fairly regardless of tag count.</p>
+</div>
+
+<h2>Part C: Questions from PPT Slides 5–7 &amp; Thesis Chapters 6–8 (Code, Posters &amp; Outputs)</h2>
+
+<div class="qa-item">
+  <div class="q">Q13. Why did you place the Genre Filter at the top, and what happens when you pick a genre like "Comedy"?</div>
+  <p class="a">Putting it at the top keeps the page clean and easy to use. When you pick a genre like <em>Comedy</em>, <code>on_genre_change()</code> clears unrelated titles (like <em>Avatar</em>), <code>get_genre_positions()</code> filters the search box to only <em>Comedy</em> movies (1,723 films), and <code>get_popular_movies()</code> shows popular Comedy titles right away even before you type a movie name.</p>
+</div>
+
+<div class="qa-item">
+  <div class="q">Q14. How do you show real movie posters when the CSV file has no poster_path column?</div>
+  <p class="a"><code>_fetch_and_cache_poster()</code> checks IMDb's public JSON search endpoint (<code>v3.sg.media-imdb.com</code>), matches the movie title and release year, resizes the image to <code>400&times;580</code> using Pillow, and saves it inside <code>poster_cache/</code>.</p>
+</div>
+
+<div class="qa-item">
+  <div class="q">Q15. Why do you resize every poster to 400&times;580 and fetch them with 8 threads?</div>
+  <p class="a">Fetching 8 posters concurrently makes the page load fast, and fitting every image to <code>400&times;580</code> (20:29 ratio) keeps all 4 cards in every row aligned at the exact same height.</p>
+</div>
+
+<div class="qa-item">
+  <div class="q">Q16. In your Iron Man and Dark Knight outputs, why did those top movies appear?</div>
+  <p class="a">For <em>Iron Man</em>, sequels (<em>Iron Man 2</em> 62.4%, <em>Iron Man 3</em> 55.2%) and <em>Avengers</em> films share Tony Stark, Marvel tags, and Robert Downey Jr. For <em>The Dark Knight</em>, <em>Batman Begins</em> (47.5%) and <em>The Dark Knight Rises</em> (44.7%) rank #1 and #2 because they share director Christopher Nolan, Christian Bale, and Gotham tags.</p>
+</div>
+
+<h2>Part D: Questions from PPT Slide 8 &amp; Thesis Chapters 9–12 (Testing &amp; Phone Hosting)</h2>
+
+<div class="qa-item">
+  <div class="q">Q17. Why didn't you upload movie_data.pkl (187 MB) to GitHub, and how does the phone link still work?</div>
+  <p class="a">GitHub blocks files larger than 100 MB. So I ignored <code>movie_data.pkl</code> in <code>.gitignore</code> and added <code>build_model_from_csv()</code> in <code>app.py</code>. When deployed on Streamlit Cloud, it automatically builds the <code>float32</code> similarity matrix from the two CSV files in ~5.35 seconds with nearly zero difference (<code>2.38e-07</code>).</p>
+</div>
+
+<div class="qa-item">
+  <div class="q">Q18. What does @st.cache_resource do in Streamlit?</div>
+  <p class="a">Streamlit reruns the script on every button click. <code>@st.cache_resource</code> loads the dataset and similarity matrix only once at startup and keeps them in memory, making every search respond in under 10 ms.</p>
+</div>
+
+<div class="qa-item">
+  <div class="q">Q19. Can you open your project on your phone when your laptop is off?</div>
+  <p class="a">Yes! Because it is deployed on Streamlit Community Cloud using our GitHub repo and <code>requirements.txt</code>, the public <code>https://...streamlit.app/</code> link works 24/7 on any phone.</p>
+</div>
+
+<div class="qa-item">
+  <div class="q">Q20. What are the limitations of your project and how can you improve it later?</div>
+  <p class="a">Right now the TMDB 5000 dataset only covers movies up to ~2017 and merges on <code>title</code> (giving 6 extra rows). In the future, we can merge by movie ID, sync newer 2025–2026+ releases using a live TMDB API key, and use deep sentence embeddings over full story summaries.</p>
+</div>
+
+</body>
+</html>

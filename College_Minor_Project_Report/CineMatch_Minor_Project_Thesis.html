@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>CineMatch — College Minor Project Thesis</title>
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 18mm 18mm 20mm 18mm;
+    @top-left {
+      content: "CineMatch: Movie Recommendation System";
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 8.5pt;
+      color: #64748b;
+    }
+    @top-right {
+      content: "Minor Project Thesis";
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 8.5pt;
+      color: #64748b;
+    }
+    @bottom-center {
+      content: "Page " counter(page) " of " counter(pages);
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 8.8pt;
+      color: #475569;
+    }
+  }
+
+  @page :first {
+    margin: 15mm 16mm 15mm 16mm;
+    @top-left { content: none; }
+    @top-right { content: none; }
+    @bottom-center { content: none; }
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    font-family: "Segoe UI", "Calibri", Arial, sans-serif;
+    font-size: 10.6pt;
+    line-height: 1.56;
+    color: #1e293b;
+    margin: 0;
+    padding: 0;
+  }
+
+  .page-break {
+    page-break-after: always;
+    break-after: page;
+  }
+
+  /* Cover Page */
+  .cover-frame {
+    border: 2px solid #0f172a;
+    padding: 16px;
+    min-height: 262mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .cover-inner {
+    border: 1px solid #94a3b8;
+    padding: 26px 28px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: center;
+  }
+
+  .cover-kicker {
+    font-size: 10pt;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #be123c;
+    margin-bottom: 6px;
+  }
+
+  .cover-univ {
+    font-size: 13.5pt;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 4px 0;
+  }
+
+  .cover-dept {
+    font-size: 10.5pt;
+    color: #475569;
+    margin-bottom: 16px;
+  }
+
+  .cover-title-box {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 70%, #4c0519 100%);
+    color: #ffffff;
+    padding: 24px 22px;
+    border-radius: 10px;
+    margin: 14px 0;
+  }
+
+  .cover-title {
+    font-size: 20.5pt;
+    font-weight: 700;
+    line-height: 1.25;
+    margin: 0 0 8px 0;
+  }
+
+  .cover-subtitle {
+    font-size: 10.5pt;
+    color: #e2e8f0;
+    margin: 0;
+  }
+
+  .cover-meta {
+    margin: 18px auto;
+    width: 92%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 10pt;
+  }
+
+  .cover-meta td {
+    padding: 7px 10px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  .cover-meta td:first-child {
+    font-weight: 700;
+    color: #334155;
+    width: 36%;
+  }
+
+  .cover-links {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 9pt;
+    color: #334155;
+    text-align: left;
+    margin-top: 8px;
+  }
+
+  .cover-footer {
+    font-size: 10pt;
+    font-weight: 600;
+    color: #0f172a;
+    margin-top: 14px;
+  }
+
+  .placeholder {
+    color: #be123c;
+    font-weight: 600;
+  }
+
+  /* Headings & Body */
+  h1.chapter-title {
+    font-size: 15.5pt;
+    font-weight: 700;
+    color: #0f172a;
+    border-bottom: 2.5px solid #be123c;
+    padding-bottom: 5px;
+    margin: 0 0 12px 0;
+  }
+
+  h2 {
+    font-size: 12pt;
+    font-weight: 700;
+    color: #1e293b;
+    margin: 13px 0 6px 0;
+  }
+
+  h3 {
+    font-size: 10.8pt;
+    font-weight: 700;
+    color: #334155;
+    margin: 9px 0 4px 0;
+  }
+
+  p {
+    margin: 0 0 9px 0;
+    text-align: left;
+  }
+
+  ul, ol {
+    margin: 4px 0 10px 0;
+    padding-left: 20px;
+  }
+
+  li {
+    margin-bottom: 5px;
+    text-align: left;
+  }
+
+  /* Tables */
+  table.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0 12px 0;
+    font-size: 9.2pt;
+  }
+
+  table.data-table th {
+    background: #0f172a;
+    color: #ffffff;
+    text-align: left;
+    padding: 6px 8px;
+    font-weight: 600;
+  }
+
+  table.data-table td {
+    padding: 5.5px 8px;
+    border: 1px solid #cbd5e1;
+    vertical-align: top;
+  }
+
+  table.data-table tr:nth-child(even) td {
+    background: #f8fafc;
+  }
+
+  /* Callout / Formula / Code */
+  .doc-box {
+    border: 1px solid #cbd5e1;
+    border-left: 4px solid #0f172a;
+    background: #f8fafc;
+    padding: 11px 14px;
+    border-radius: 4px;
+    margin: 9px 0 12px 0;
+  }
+
+  .tip-box {
+    border: 1px solid #fecdd3;
+    border-left: 4px solid #be123c;
+    background: #fff1f2;
+    padding: 10px 14px;
+    border-radius: 4px;
+    margin: 9px 0 12px 0;
+  }
+
+  .sig-row {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 26px;
+    font-size: 9.5pt;
+    font-weight: 600;
+  }
+
+  .sig-col {
+    width: 44%;
+    border-top: 1px solid #475569;
+    padding-top: 5px;
+    text-align: center;
+  }
+
+  .formula-box {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 9px 14px;
+    margin: 8px 0 10px 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 10pt;
+    text-align: center;
+    font-weight: 600;
+  }
+
+  pre.code-block {
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 9px 12px;
+    border-radius: 6px;
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 8.2pt;
+    line-height: 1.4;
+    white-space: pre-wrap;
+    margin: 6px 0 10px 0;
+  }
+
+  code {
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 8.8pt;
+    background: #f1f5f9;
+    padding: 1px 4px;
+    border-radius: 3px;
+    color: #be123c;
+  }
+
+  .toc-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 9.5pt;
+    margin-top: 6px;
+  }
+
+  .toc-table td {
+    padding: 4px 4px;
+    border-bottom: 1px dotted #cbd5e1;
+  }
+
+  .toc-table td:last-child {
+    text-align: right;
+    font-weight: 600;
+    width: 55px;
+  }
+
+  .shot-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 8px 0 10px 0;
+  }
+
+  .shot-card {
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 6px;
+    background: #f8fafc;
+    text-align: center;
+  }
+
+  .shot-card img {
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+    border: 1px solid #334155;
+    display: block;
+  }
+
+  .shot-caption {
+    font-size: 8.2pt;
+    color: #475569;
+    margin-top: 4px;
+    font-weight: 600;
+  }
+
+  .svg-wrap {
+    margin: 8px 0 10px 0;
+    text-align: center;
+  }
+
+  .badge-pill {
+    display: inline-block;
+    background: #fff1f2;
+    color: #be123c;
+    border: 1px solid #fecdd3;
+    border-radius: 999px;
+    padding: 2px 9px;
+    font-size: 8.5pt;
+    font-weight: 600;
+    margin-right: 5px;
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== PAGE 1: COVER PAGE ==================== -->
+<div class="cover-frame page-break">
+  <div class="cover-inner">
+    <div>
+      <div class="cover-kicker">Minor Project Thesis Report</div>
+      <div class="cover-univ"><span class="placeholder">[YOUR COLLEGE / UNIVERSITY NAME]</span></div>
+      <div class="cover-dept"><span class="placeholder">[Department of Computer Science / Information Technology]</span></div>
+
+      <div class="cover-title-box">
+        <div class="cover-title">CineMatch: Simple Content-Based Movie Recommendation System</div>
+        <div class="cover-subtitle">A Python &amp; Machine Learning Web Application Deployed Live for Desktop and Mobile</div>
+      </div>
+
+      <p style="text-align:center; font-size:9.8pt; color:#475569; margin: 10px 0;">
+        Submitted in partial fulfillment of the requirements for the award of<br />
+        <strong><span class="placeholder">[B.Tech / BCA / B.Sc. (Computer Science)]</span></strong>
+      </p>
+    </div>
+
+    <div>
+      <table class="cover-meta">
+        <tr><td>Submitted By</td><td><strong>Sanket Maurya</strong></td></tr>
+        <tr><td>University Roll No.</td><td><span class="placeholder">[Enter Roll Number]</span></td></tr>
+        <tr><td>Semester / Year</td><td><span class="placeholder">[Enter Semester &amp; Year]</span></td></tr>
+        <tr><td>Project Guide</td><td><span class="placeholder">[Prof. / Dr. Guide Name]</span></td></tr>
+        <tr><td>Dataset Used</td><td>TMDB 5000 Movies &amp; Credits (4,809 Movies)</td></tr>
+        <tr><td>Main Tools</td><td>Python 3.13, Scikit-Learn, Pandas, NumPy, Streamlit</td></tr>
+      </table>
+
+      <div class="cover-links">
+        <strong>Live Phone &amp; Web Link:</strong> https://cinematch-movie-recommender-f9tyz3tpwyn9e7urghmapk.streamlit.app/<br />
+        <strong>GitHub Code Link:</strong> https://github.com/SanketMaurya0408/cinematch-movie-recommender
+      </div>
+    </div>
+
+    <div class="cover-footer">
+      Academic Session: 2026–2027 &nbsp;|&nbsp; <span class="placeholder">[City, State]</span>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== PAGE 2: CERTIFICATE & DECLARATION ==================== -->
+<div class="page-break">
+  <h1 class="chapter-title">Certificate, Declaration &amp; Acknowledgement</h1>
+
+  <h2>1. Project Certificate</h2>
+  <div class="doc-box">
+    <p>
+      This is to certify that the minor project report titled <strong>&ldquo;CineMatch: Simple Content-Based Movie Recommendation System&rdquo;</strong> has been completed by <strong>Sanket Maurya</strong> (<span class="placeholder">[Roll No.]</span>) under my guidance during the academic year <strong>2026–2027</strong> for the partial fulfillment of the <span class="placeholder">[Degree Name]</span> in <span class="placeholder">[Department Name]</span>.
+    </p>
+    <p>
+      The code, screenshots, test checks, and live cloud deployment shown in this report are real work done and checked by the student.
+    </p>
+    <div class="sig-row">
+      <div class="sig-col">Project Guide<br /><span class="placeholder">[Faculty Name &amp; Designation]</span></div>
+      <div class="sig-col">Head of Department<br /><span class="placeholder">[HOD Name &amp; Department]</span></div>
+    </div>
+  </div>
+
+  <h2>2. Student Declaration</h2>
+  <div class="doc-box">
+    <p>
+      I declare that this minor project thesis titled <strong>&ldquo;CineMatch: Simple Content-Based Movie Recommendation System&rdquo;</strong> is my own original work. I built it using Python, Pandas, Scikit-Learn, and Streamlit on the public TMDB 5000 movie dataset. Every example output and test result in this report comes directly from the working application.
+    </p>
+    <div class="sig-row">
+      <div class="sig-col">Date: 27 November 2026</div>
+      <div class="sig-col">Sanket Maurya (<span class="placeholder">[Roll No.]</span>)</div>
+    </div>
+  </div>
+
+  <h2>3. Acknowledgement</h2>
+  <p>
+    I warmly thank my project guide, <span class="placeholder">[Faculty Guide Name]</span>, and our Head of Department, <span class="placeholder">[HOD Name]</span>, for their steady support, helpful advice, and time while checking my minor project.
+  </p>
+  <p>
+    I also thank my teachers and classmates who tested the app on their laptops and phones and suggested keeping the website clean and simple. Finally, I am grateful to the creators of Python, Scikit-Learn, Streamlit, and the TMDB 5000 dataset for making open-source tools free for students.
+  </p>
+</div>
+
+<!-- ==================== PAGE 3: ABSTRACT & TABLE OF CONTENTS ==================== -->
+<div class="page-break">
+  <h1 class="chapter-title">Abstract &amp; Table of Contents</h1>
+
+  <h2>Abstract</h2>
+  <div class="doc-box">
+    <p>
+      Today, streaming apps have thousands of movies, so people often waste time deciding what to watch next. <strong>CineMatch</strong> solves this problem by building a fast, simple, and free movie recommendation website. When a user picks any movie they like, CineMatch immediately suggests similar movies without asking for any login, sign-up, or past watch history.
+    </p>
+    <p>
+      This project uses the <strong>TMDB 5000 Movies and Credits</strong> datasets. After joining both files, the system indexes <strong>4,809 movies</strong> across <strong>20 genres</strong>. For every movie, we take four simple pieces of information: <em>genres, story keywords, top 3 lead actors, and the director</em>. We join them into one clean lowercase text line called <code>tags</code>. Next, we use <strong>TF-IDF</strong> to turn those words into numbers and <strong>Cosine Similarity</strong> to measure how closely two movies match from 0% to 100%.
+    </p>
+    <p>
+      The website is built with <strong>Streamlit</strong> in a clean, single-page design. It puts the movie search box and genre filter right at the top, shows real movie posters cached on disk, provides Trailer/IMDb/Where-to-Watch links, and lets users jump from one movie to another in one click. It is also deployed online on <strong>Streamlit Community Cloud</strong> so anyone can open and use it directly on a mobile phone.
+    </p>
+    <p style="margin-bottom:0;">
+      <strong>Main Keywords:</strong>
+      <span class="badge-pill">Movie Recommender</span>
+      <span class="badge-pill">Content-Based Filtering</span>
+      <span class="badge-pill">TF-IDF</span>
+      <span class="badge-pill">Cosine Similarity</span>
+      <span class="badge-pill">Streamlit</span>
+    </p>
+  </div>
+
+  <h2>Table of Contents</h2>
+  <table class="toc-table">
+    <tr><td>Certificate, Declaration &amp; Acknowledgement</td><td>2</td></tr>
+    <tr><td>Abstract &amp; Table of Contents</td><td>3</td></tr>
+    <tr><td>Chapter 1: Introduction — What is CineMatch &amp; Why We Built It</td><td>4–5</td></tr>
+    <tr><td>Chapter 2: Existing Systems vs Our Simple Content-Based System</td><td>6</td></tr>
+    <tr><td>Chapter 3: System Requirements, Tools &amp; Libraries Used</td><td>7</td></tr>
+    <tr><td>Chapter 4: Dataset Details &amp; Step-by-Step Data Cleaning</td><td>8–9</td></tr>
+    <tr><td>Chapter 5: How the Machine Learning Model Works (Simple Math Example)</td><td>10</td></tr>
+    <tr><td>Chapter 6: System Flow &amp; User Architecture Diagrams</td><td>11</td></tr>
+    <tr><td>Chapter 7: Simple Walkthrough of the Python Code (<code>app.py</code>)</td><td>12–13</td></tr>
+    <tr><td>Chapter 8: Sample Outputs in Simple Words (Iron Man, The Dark Knight, Spider-Man)</td><td>14–16</td></tr>
+    <tr><td>Chapter 9: Testing &amp; Verification Checks</td><td>17</td></tr>
+    <tr><td>Chapter 10: GitHub Push &amp; Mobile Phone Cloud Deployment</td><td>18</td></tr>
+    <tr><td>Chapter 11 &amp; 12: Advantages, Limitations, Future Scope, Conclusion &amp; References</td><td>19</td></tr>
+  </table>
+</div>
+
+<!-- ==================== PAGE 4: CHAPTER 1 — INTRODUCTION (PART 1) ==================== -->
+<div class="page-break">
+  <h1 class="chapter-title">Chapter 1: Introduction (Part 1)</h1>
+
+  <h2>1.1 What is a Movie Recommendation System?</h2>
+  <p>
+    A movie recommendation system is a smart software tool that helps viewers find movies they are likely to enjoy. Instead of forcing a person to scroll through thousands of titles one by one, the system automatically studies movie details and suggests the closest matches in less than a second.
+  </p>
+  <p>
+    Popular services like Netflix, Amazon Prime Video, and YouTube rely on recommendation systems every day. For our college minor project, we created <strong>CineMatch</strong>, a lightweight and clean web application that gives accurate movie suggestions using Machine Learning.
+  </p>
+
+  <h2>1.2 Why Did We Build CineMatch? (The Real Problem)</h2>
+  <p>
+    When people look for a movie online, they run into three common problems:
+  </p>
+  <ul>
+    <li><strong>Too Many Choices:</strong> With thousands of films available, picking the next movie takes a lot of time.</li>
+    <li><strong>Normal Search is Limited:</strong> A normal search bar only matches movie names. If you search <em>"Iron Man"</em>, it will not suggest <em>"The Avengers"</em> or <em>"Ant-Man"</em> because their titles are completely different.</li>
+    <li><strong>Student Notebooks Are Hard to Demo:</strong> Many machine learning projects stay inside a Jupyter Notebook (<code>.ipynb</code>) where only programmers can run them. Normal users cannot open a notebook on their phone.</li>
+  </ul>
+
+  <h2>1.3 How CineMatch Solves These Problems</h2>
+  <p>
+    CineMatch solves every one of these issues with a straightforward design:
+  </p>
+  <div class="doc-box">
+    <ul>
+      <li><strong>Smart Content Matching:</strong> Even if two movies have totally different names, CineMatch compares their genres, story keywords, main actors, and director to find true matches.</li>
+      <li><strong>No Login Needed:</strong> Anyone can open the website and immediately get recommendations without creating an account or rating 20 movies first.</li>
+      <li><strong>Clean Website Look:</strong> All extra clutter (watchlists, journals, and multi-menu sidebars) was removed so the screen stays focused on searching, filtering, and viewing movies with real posters.</li>
+      <li><strong>Works on Any Mobile Phone:</strong> Because it is hosted online on Streamlit Community Cloud, you can open it from a mobile browser even when your laptop is switched off.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ==================== PAGE 5: CHAPTER 1 — INTRODUCTION (PART 2) ==================== -->
+<div class="page-break">
+  <h1 class="chapter-title">Chapter 1: Introduction (Part 2 — Goals &amp; Scope)</h1>
+
+  <h2>1.4 Main Goals of This Project</h2>
+  <p>
+    We set five clear, practical goals while building CineMatch as a minor project:
+  </p>
+  <ol>
+    <li><strong>Prepare Clean Movie Data:</strong> Merge the TMDB movies file and credits file properly and extract important tags (genres, keywords, top 3 actors, director) for all movies.</li>
+    <li><strong>Build a Fast ML Model:</strong> Use <strong>TF-IDF</strong> and <strong>Cosine Similarity</strong> so every search returns ranked matches in a few milliseconds.</li>
+    <li><strong>Design a Simple, Clean Website:</strong> Put the movie search box, genre filter, and result count in one neat bar at the top of the page.</li>
+    <li><strong>Display Real Movie Posters:</strong> Fetch and resize poster images automatically (<code>400&times;580</code>) and save them in a local cache folder so the app looks like a real streaming site.</li>
+    <li><strong>Deploy Live for Phone Access:</strong> Publish the project on GitHub and Streamlit Cloud so anyone can test it live during the college viva on a phone or laptop.</li>
+  </ol>
+
+  <h2>1.5 Scope &amp; Key Features of CineMatch</h2>
+  <p>
+    The table below summarizes everything the final CineMatch website offers to users:
+  </p>
+  <table class="data-table">
+    <thead>
+      <tr><th>Feature</th><th>What It Does in Simple Words</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Movie Search Box</strong></td>
+        <td>Lets the user type and select any movie out of <strong>4,809 indexed films</strong>.</td>
+      </tr>
+      <tr>
+        <td><strong>Top Genre Filter</strong></td>
+        <td>Lets the user filter recommended movies across <strong>20 genres</strong> (or <em>All Genres</em>) right from the top bar.</td>
+      </tr>
+      <tr>
+        <td><strong>Result Count Picker</strong></td>
+        <td>Lets the user choose to view <strong>8, 12, or 16</strong> similar movies in neat 4-column rows.</td>
+      </tr>
+      <tr>
+        <td><strong>Movie Spotlight Card</strong></td>
+        <td>Shows the movie poster, tagline, genre tags, release date, runtime, TMDB rating, language, popularity score, and full story summary.</td>
+      </tr>
+      <tr>
+        <td><strong>Quick External Buttons</strong></td>
+        <td>Includes three one-click buttons on the Spotlight card: <em>Watch Trailer</em> (YouTube), <em>IMDb</em>, and <em>Where to Watch</em> (Google search).</td>
+      </tr>
+      <tr>
+        <td><strong>Explore Movie Button</strong></td>
+        <td>Every recommended card has an <em>Explore Movie</em> button so you can click it and immediately see similar movies for that title too.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="tip-box">
+    <strong>Why We Kept It Pure &amp; Simple:</strong> Earlier drafts had extra features like Watchlists, Personal Journals, History, and complex multi-engine menus. We removed all of that extra clutter so the website is effortless to use and easy to explain in a college viva.
+  </div>
+</div>
+
+<!-- ==================== PAGE 6: CHAPTER 2 — EXISTING VS OUR SYSTEM ==================== -->
+<div class="page-break">
+  <h1 class="chapter-title">Chapter 2: Existing Systems vs Our System</h1>
+
+  <h2>2.1 Two Main Ways Movie Recommendations Work</h2>
+  <p>
+    When building a recommendation system, developers usually choose between two main methods: <strong>Collaborative Filtering</strong> and <strong>Content-Based Filtering</strong>. Below is what each method means in simple everyday words.
+  </p>
+
+  <h3>Method 1: Collaborative Filtering ("What Other People Liked")</h3>
+  <p>
+    Collaborative Filtering looks at ratings from thousands of different users. For example, if User A and User B both liked <em>Avatar</em> and <em>Titanic</em>, and User A also liked <em>Inception</em>, the system guesses that User B might like <em>Inception</em> too.
+  </p>
+  <p>
+    <strong>The Big Problem (Cold Start):</strong> If a brand-new visitor opens the website for the first time, the system knows nothing about them. Without a database of user accounts and past ratings, Collaborative Filtering cannot give good suggestions.
+  </p>
+
+  <h3>Method 2: Content-Based Filtering ("Movies With Similar Details" — Used in CineMatch)</h3>
+  <p>
+    Content-Based Filtering looks directly at the <strong>movie itself</strong>—its genres, story keywords, actors, and director. If you choose <em>Iron Man</em>, CineMatch looks for other movies that also share words like <em>superhero, marvel comic, action, Robert Downey Jr.,</em> and <em>Jon Favreau</em>.
+  </p>
+  <p>
+    <strong>Why It Fits Our Project Best:</strong> It needs zero login, works instantly on the very first click, and is easy to understand because you can clearly see <em>why</em> two movies matched.
+  </p>
+
+  <h2>2.2 Simple Comparison Table</h2>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Point of Comparison</th>
+        <th>Collaborative Filtering</th>
+        <th>Content-Based Filtering (CineMatch)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>What Data Does It Need?</strong></td>
+        <td>Lots of user accounts, ratings, and watch history</td>
+        <td>Movie details only (genres, keywords, cast, director)</td>
+      </tr>
+      <tr>
+        <td><strong>Works for New Visitors?</strong></td>
+        <td>No (suffers from Cold-Start Problem)</td>
+        <td><strong>Yes</strong> — works immediately on the first click</td>
+      </tr>
+      <tr>
+        <td><strong>Database Required?</strong></td>
+        <td>Yes (needs a user &amp; rating database)</td>
+        <td><strong>No</strong> — works cleanly from simple CSV / pickle files</td>
+      </tr>
+      <tr>
+        <td><strong>Easy to Explain Why?</strong></td>
+        <td>Harder ("other people liked this")</td>
+        <td><strong>Very Easy</strong> (same genre, actors, director, or theme)</td>
+      </tr>
+      <tr>
+        <td><strong>Project Complexity</strong></td>
+        <td>High setup &amp; heavy maintenance</td>
+        <td><strong>Simple, fast, and ideal for a minor project</strong></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>2.3 Why TF-IDF is Better Than Simple Word Counting</h2>
+  <p>
+    If you only count how many words match between two movies (like <code>CountVectorizer</code>), very common words like <em>"action"</em> or <em>"drama"</em> get too much importance. Using <strong>TF-IDF</strong> fixes this automatically: common words get smaller weights, while special words like <em>"tony stark"</em> or <em>"gotham"</em> get much stronger weights. That makes recommendations noticeably sharper.
+  </p>
+</div>
+
+<!-- ==================== PAGE 7: CHAPTER 3 — SYSTEM REQUIREMENTS ==================== -->
+<div class="page-break">
+  <h1 class="chapter-title">Chapter 3: System Requirements &amp; Tools Used</h1>
+
+  <h2>3.1 What the System Must Do (Functional Requirements)</h2>
+  <ul>
+    <li><strong>Search Any Movie:</strong> The user should be able to search and pick any film from the 4,809-movie list.</li>
+    <li><strong>Filter by Genre at the Top:</strong> The user should be able to filter recommendations across 20 genres directly from the top bar.</li>
+    <li><strong>Show Movie Details &amp; Poster:</strong> Show a clear poster image, story summary, release date, runtime, TMDB score, language, and quick trailer/IMDb/watch buttons.</li>
+    <li><strong>Show Ranked Similar Movies:</strong> Display 8, 12, or 16 matching movies sorted from highest match percentage to lowest, with an <em>Explore Movie</em> button on each card.</li>
+    <li><strong>Work Locally and Online:</strong> Load fast from <code>movie_data.pkl</code> on a laptop, and rebuild automatically from the CSV files when deployed on the cloud.</li>
+  </ul>
+
+  <h2>3.2 Quality Goals (Non-Functional Requirements)</h2>
+  <ul>
+    <li><strong>Speed:</strong> Once loaded, recommendations must appear in under 10 milliseconds.</li>
+    <li><strong>Neat Layout:</strong> All poster cards must stay the exact same size (<code>400&times;580</code>) so cards in each 4-column row line up evenly.</li>
+    <li><strong>Mobile Friendly:</strong> The hosted link must open cleanly in any phone browser without needing extra software.</li>
+  </ul>
+
+  <h2>3.3 Software Tools &amp; Python Libraries</h2>
+  <table class="data-table">
+    <thead>
+      <tr><th>Tool / Library</th><th>Version</th><th>Simple Purpose</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Python</strong></td><td>3.13.17</td><td>Main programming language used to write the entire app</td></tr>
+      <tr><td><strong>Streamlit</strong></td><td>1.67.0</td><td>Turns Python code directly into an interactive website</td></tr>
+      <tr><td><strong>Pandas</strong></td><td>3.1.1</td><td>Reads CSV files, merges tables, and holds movie rows</td></tr>
+      <tr><td><strong>NumPy</strong></td><td>2.5.5</td><td>Fast number and array operations (like <code>float32</code> matrices)</td></tr>
+      <tr><td><strong>Scikit-Learn</strong></td><td>1.9.1</td><td>Provides <code>TfidfVectorizer</code> and <code>cosine_similarity</code></td></tr>
+      <tr><td><strong>Requests</strong></td><td>2.34.2</td><td>Fetches movie poster information and images from the web</td></tr>
+      <tr><td><strong>Pillow (PIL)</strong></td><td>13.0.0</td><td>Crops and resizes every movie poster to a uniform <code>400&times;580</code> JPEG</td></tr>
+      <tr><td><strong>Git &amp; GitHub</strong></td><td>Git 2.56.1</td><td>Tracks code changes and stores project files online</td></tr>
+      <tr><td><strong>Streamlit Cloud</strong></td><td>Web Hosting</td><td>Hosts the live app 24/7 for free so phones can open it</td></tr>
+    </tbody>
+  </table>
+
+  <h2>3.4 Hardware Needed</h2>
+  <table class="data-table">
+    <thead>
+      <tr><th>Where It Runs</th><th>Minimum Requirement</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Student Laptop / PC</strong></td><td>Any 64-bit CPU, 4 GB RAM or more, ~300 MB free disk space</td></tr>
+      <tr><td><strong>Cloud Server (Streamlit)</strong></td><td>Free cloud container (1 GB RAM); uses ~92 MB RAM for the <code>float32</code> matrix</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ==================== PAGE 8: CHAPTER 4 — DATASET DETAILS ==================== -->
+<div class="page-break">
+  <h1 class="chapter-title">Chapter 4: Dataset Details (Part 1)</h1>
+
+  <h2>4.1 Where the Movie Data Comes From</h2>
+  <p>
+    CineMatch uses the well-known <strong>TMDB 5000 Movie Dataset</strong> (sourced from Kaggle / The Movie Database). It comes as two separate CSV spreadsheet files placed inside the project folder:
+  </p>
+  <table class="data-table">
+    <thead>
+      <tr><th>File Name</th><th>File Size</th><th>Rows</th><th>What Information Is Inside</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>tmdb_5000_movies.csv</code></td>
+        <td>5.70 MB</td>
+        <td>4,803</td>
+        <td>Movie ID, title, overview (story), genres, keywords, tagline, release date, runtime, rating (<code>vote_average</code>), language, popularity</td>
+      </tr>
+      <tr>
+        <td><code>tmdb_5000_credits.csv</code></td>
+        <td>40.04 MB</td>
+        <td>4,803</td>
+        <td>Movie ID, title, full list of actors (<code>cast</code>), full crew list (<code>crew</code> including Director)</td>
+      </tr>
+      <tr>
+        <td><code>movie_data.pkl</code></td>
+        <td>187.48 MB</td>
+        <td>4,809</td>
+        <td>Local pre-built file holding cleaned movies table + 4,809 &times; 4,809 similarity matrix for instant laptop startup</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>4.2 Why Do 4,803 Movies Become 4,809 Rows After Merging?</h2>
+  <p>
+    This is a very common viva question! Both CSV files start with <strong>4,803 rows</strong>. In the notebook and in <code>app.py</code>, we combine both tables using the <code>title</code> column:
+  </p>
+  <div class="formula-box">
+    merged = movies_csv.merge(credits_csv, on="title")
+  </div>
+  <p>
+    A few movies released in different years happen to share the exact same name—for example, <strong>Batman (1989)</strong> and <strong>Batman (1966)</strong>, or <strong>The Host</strong>. When Pandas matches rows by title, those shared titles pair up across both tables, adding 6 extra combined rows (<code>4,803 &rarr; 4,809</code> rows).
+  </p>
+
+  <h2>4.3 All 20 Movie Genres Supported in the Filter</h2>
+  <p>
+    When we read the <code>genres</code> column across the dataset, we collect <strong>20 unique movie genres</strong> for the top-bar filter dropdown (plus <em>"All Genres"</em>):
+  </p>
+  <div class="doc-box">
+    Action, Adventure, Animation, Comedy, Crime, Documentary, Drama, Family, Fantasy, Foreign, History, Horror, Music, Mystery, Romance, Science Fiction, TV Movie, Thriller, War, Western.
+  </div>
+  <p>
+    Notice also that <code>tmdb_5000_movies.csv</code> does <strong>not</strong> contain a <code>poster_path</code> column. That is why we added a smart poster loader in <code>app.py</code> so every movie still shows its real poster image!
+  </p>
+</div>
+
+<!-- ==================== PAGE 9: CHAPTER 4 — DATA CLEANING EXAMPLE ==================== -->
+<div class="page-break">
+  <h1 class="chapter-title">Chapter 4: Step-by-Step Data Cleaning (Part 2)</h1>
+
+  <h2>4.4 Why the Raw CSV Columns Need Cleaning</h2>
+  <p>
+    Inside the CSV files, columns like <code>genres</code>, <code>keywords</code>, <code>cast</code>, and <code>crew</code> are not plain words. Instead, they look like messy Python/JSON text lists filled with IDs and brackets, like this:
+  </p>
+<pre class="code-block">[{"id": 28, "name": "Action"}, {"id": 878, "name": "Science Fiction"}, {"id": 12, "name": "Adventure"}]</pre>
+  <p>
+    A machine learning model cannot read IDs and curly brackets properly. So our cleaning helper <code>_parse_names()</code> safely reads the text using <code>ast.literal_eval()</code> and pulls out only the clean <code>"name"</code> words.
+  </p>
+
+  <h2>4.5 Four Rules Used to Build Clean Movie Tags</h2>
+  <ol>
+    <li><strong>Take All Genres:</strong> Every genre name for that movie (e.g., <em>Action, Science Fiction, Adventure</em>).</li>
+    <li><strong>Take All Story Keywords:</strong> Important topic words describing the movie (e.g., <em>superhero, marvel comic, tony stark</em>).</li>
+    <li><strong>Take Only the Top 3 Actors:</strong> A film credit list can have 50+ background actors. Taking only the top 3 stars keeps the focus on the main cast.</li>
+    <li><strong>Take Only the Director from Crew:</strong> From all crew members (editors, sound engineers, stunt teams), we keep only entries where <code>job == "Director"</code>.</li>
+  </ol>
+
+  <h2>4.6 Real Step-by-Step Example: "Iron Man" (2008)</h2>
+  <table class="data-table">
+    <thead>
+      <tr><th>Cleaning Step</th><th>Extracted Result for "Iron Man"</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1. Genres</strong></td>
+        <td><code>['Action', 'Science Fiction', 'Adventure']</code></td>
+      </tr>
+      <tr>
+        <td><strong>2. Keywords (sample)</strong></td>
+        <td><code>['middle east', 'arms dealer', 'malibu', 'marvel comic', 'superhero', 'based on comic book', 'tony stark', 'iron man', ...]</code></td>
+      </tr>
+      <tr>
+        <td><strong>3. Top 3 Lead Cast</strong></td>
+        <td><code>['Robert Downey Jr.', 'Terrence Howard', 'Jeff Bridges']</code></td>
+      </tr>
+      <tr>
+        <td><strong>4. Director</strong></td>
+        <td><code>['Jon Favreau']</code></td>
+      </tr>
+      <tr>
+        <td><strong>5. Final Lowercase <code>tags</code></strong></td>
+        <td><code>"action science fiction adventure middle east arms dealer malibu marvel comic superhero based on comic book tony stark iron man ... robert downey jr. terrence howard jeff bridges jon favreau"</code></td>
+      </tr>
+    </tbody>
+  </table>
+  <p>
+    Every single one of the 4,809 movies gets a clean <code>tags</code> string like this. That is the exact text fed into our Machine Learning model!
+  </p>
+</div>
+
+<!-- ==================== PAGE 10: CHAPTER 5 — HOW ML WORKS ==================== -->
+<div class="page-break">
+  <h1 class="chapter-title">Chapter 5: How the Machine Learning Model Works</h1>
+
+  <h2>5.1 Step 1: Turning Words into Numbers (TF-IDF)</h2>
+  <p>
+    Computers cannot compare text sentences directly—they need numbers. We use <strong>TF-IDF (Term Frequency – Inverse Document Frequency)</strong> from Scikit-Learn (<code>TfidfVectorizer(stop_words='english')</code>) to turn each movie's <code>tags</code> text into a list of numbers (a vector).
+  </p>
+  <p>
+    TF-IDF works with two simple ideas:
+  </p>
+  <ul>
+    <li><strong>TF (Term Frequency):</strong> How important a word is inside <em>this</em> movie's tags.</li>
+    <li><strong>IDF (Inverse Document Frequency):</strong> How rare that word is across <em>all 4,809 movies</em>.</li>
+    <li><strong>Combined Effect (TF &times; IDF):</strong> Common words like <em>"action"</em> appear in over 1,000 movies, so they get a <strong>small score</strong>. Special words like <em>"iron man"</em> or <em>"tony stark"</em> appear in only a few movies, so they get a <strong>very high score</strong>! Also, <code>stop_words='english'</code> removes filler words like <em>"the", "and", "of"</em>.</li>
+  </ul>
+  <div class="formula-box">
+    TF-IDF Score = (Word Importance in This Movie) &times; (Rarity Across All Movies)
+  </div>
+
+  <h2>5.2 Step 2: Measuring Closeness (Cosine Similarity)</h2>
+  <p>
+    Once every movie becomes a row of TF-IDF numbers, we compare every movie with every other movie using <strong>Cosine Similarity</strong>. Imagine each movie is an arrow pointing in space:
+  </p>
+  <ul>
+    <li>If two arrows point in almost the <strong>same direction</strong>, the angle between them is tiny, and Cosine Similarity is close to <strong>1.0 (100% match)</strong>.</li>
+    <li>If two movies share <strong>zero words</strong>, the arrows are at 90 degrees, and Cosine Similarity is <strong>0.0 (0% match)</strong>.</li>
+  </ul>
+  <div class="formula-box">
+    Cosine Similarity(A, B) = (A &middot; B) / (||A|| &times; ||B||) &nbsp;&nbsp;&nbsp;[Always between 0 and 1]
+  </div>
+
+  <h2>5.3 Tiny 3-Movie Example to See It Clearly</h2>
+  <table class="data-table">
+    <thead>
+      <tr><th>Movie</th><th>Sample Keywords in <code>tags</code></th><th>Similarity to "Iron Man"</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Iron Man</strong></td><td>action, sci-fi, superhero, tony stark, marvel, jon favreau</td><td>100% (Same movie — skipped)</td></tr>
+      <tr><td><strong>Iron Man 2</strong></td><td>action, sci-fi, superhero, tony stark, marvel, jon favreau</td><td><strong>62.4%</strong> (Very close match!)</td></tr>
+      <tr><td><strong>The Notebook</strong></td><td>romance, drama, love letter, ryan gosling</td><td><strong>0.0%</strong> (Totally different story)</td></tr>
+    </tbody>
+  </table>
+  <p>
+    All 4,809 &times; 4,809 similarity scores are stored in one grid (<code>cosine_sim</code>). When you pick a movie, CineMatch reads that movie's row, filters by your chosen genre (if any), sorts highest-to-lowest, and displays the top results in under 10 milliseconds!
+  </p>
+</div>
+
+<!-- ==================== PAGE 11: CHAPTER 6 — DIAGRAMS ==================== -->
+<div class="page-break">
+  <h1 class="chapter-title">Chapter 6: System Flow &amp; Architecture Diagrams</h1>
+
+  <h2>6.1 Backend Data &amp; ML Pipeline Diagram</h2>
+  <p>
+    This diagram shows how raw CSV data becomes fast recommendations and cached movie posters inside CineMatch:
+  </p>
+  <div class="svg-wrap">
+    <svg width="100%" viewBox="0 0 760 220" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="arrow1" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L7,3 z" fill="#be123c" />
+        </marker>
+      </defs>
+      <rect x="10" y="20" width="145" height="68" rx="8" fill="#f8fafc" stroke="#0f172a" stroke-width="1.6"/>
+      <text x="82" y="43" font-size="11" font-weight="bold" text-anchor="middle" fill="#0f172a">1. CSV Datasets</text>
+      <text x="82" y="60" font-size="9.5" text-anchor="middle" fill="#475569">Movies (4,803)</text>
+      <text x="82" y="74" font-size="9.5" text-anchor="middle" fill="#475569">Credits (4,803)</text>
+
+      <rect x="195" y="20" width="160" height="68" rx="8" fill="#f8fafc" stroke="#0f172a" stroke-width="1.6"/>
+      <text x="275" y="43" font-size="11" font-weight="bold" text-anchor="middle" fill="#0f172a">2. Clean &amp; Merge</text>
+      <text x="275" y="60" font-size="9.5" text-anchor="middle" fill="#475569">Genres + Keywords</text>
+      <text x="275" y="74" font-size="9.5" text-anchor="middle" fill="#475569">+ Top 3 Cast + Director</text>
+
+      <rect x="395" y="20" width="160" height="68" rx="8" fill="#fff1f2" stroke="#be123c" stroke-width="1.8"/>
+      <text x="475" y="43" font-size="11" font-weight="bold" text-anchor="middle" fill="#be123c">3. ML Math Grid</text>
+      <text x="475" y="60" font-size="9.5" text-anchor="middle" fill="#334155">TF-IDF Vectors</text>
+      <text x="475" y="74" font-size="9.5" text-anchor="middle" fill="#334155">4,809 &times; 4,809 Cosine Sim</text>
+
+      <rect x="595" y="20" width="155" height="68" rx="8" fill="#0f172a" stroke="#0f172a" stroke-width="1.6"/>
+      <text x="672" y="43" font-size="11" font-weight="bold" text-anchor="middle" fill="#ffffff">4. Rank &amp; Filter</text>
+      <text x="672" y="60" font-size="9.5" text-anchor="middle" fill="#cbd5e1">20 Genre Filter</text>
+      <text x="672" y="74" font-size="9.5" text-anchor="middle" fill="#cbd5e1">Top 8 / 12 / 16 Movies</text>
+
+      <rect x="195" y="132" width="175" height="68" rx="8" fill="#f8fafc" stroke="#0f172a" stroke-width="1.6"/>
+      <text x="282" y="155" font-size="11" font-weight="bold" text-anchor="middle" fill="#0f172a">5. Poster Cache</text>
+      <text x="282" y="172" font-size="9.5" text-anchor="middle" fill="#475569">Fetch in Parallel (8 threads)</text>
+      <text x="282" y="186" font-size="9.5" text-anchor="middle" fill="#475569">Save 400&times;580 JPG on Disk</text>
+
+      <rect x="425" y="132" width="325" height="68" rx="8" fill="#1e293b" stroke="#0f172a" stroke-width="1.6"/>
+      <text x="587" y="155" font-size="11" font-weight="bold" text-anchor="middle" fill="#ffffff">6. Simple Website &amp; Mobile Screen</text>
+      <text x="587" y="172" font-size="9.5" text-anchor="middle" fill="#e2e8f0">Top Search + Genre Filter | Movie Spotlight + Trailer/IMDb</text>
+      <text x="587" y="186" font-size="9.5" text-anchor="middle" fill="#fda4af">4-Column Recommendation Cards + Explore Button</text>
+
+      <line x1="155" y1="54" x2="193" y2="54" stroke="#be123c" stroke-width="1.8" marker-end="url(#arrow1)"/>
+      <line x1="355" y1="54" x2="393" y2="54" stroke="#be123c" stroke-width="1.8" marker-end="url(#arrow1)"/>
+      <line x1="555" y1="54" x2="593" y2="54" stroke="#be123c" stroke-width="1.8" marker-end="url(#arrow1)"/>
+      <line x1="672" y1="88" x2="672" y2="130" stroke="#be123c" stroke-width="1.8" marker-end="url(#arrow1)"/>
+      <line x1="370" y1="166" x2="423" y2="166" stroke="#be123c" stroke-width="1.8" marker-end="url(#arrow1)"/>
+      <line x1="82" y1="88" x2="82" y2="166" stroke="#64748b" stroke-width="1.4"/>
+      <line x1="82" y1="166" x2="193" y2="166" stroke="#64748b" stroke-width="1.4" marker-end="url(#arrow1)"/>
+    </svg>
+  </div>
+
+  <h2>6.2 User Interaction Flow Diagram</h2>
+  <p>
+    From a user's point of view on laptop or phone, using CineMatch takes just four simple steps:
+  </p>
+  <div class="svg-wrap">
+    <svg width="100%" viewBox="0 0 760 110" xmlns="http://www.w3.org/2000/svg">
+      <rect x="8" y="22" width="165" height="62" rx="8" fill="#f8fafc" stroke="#0f172a" stroke-width="1.5"/>
+      <text x="90" y="48" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#0f172a">Step 1: Open Website</text>
+      <text x="90" y="65" font-size="9" text-anchor="middle" fill="#475569">Phone or Laptop Browser</text>
+
+      <rect x="200" y="22" width="165" height="62" rx="8" fill="#f8fafc" stroke="#0f172a" stroke-width="1.5"/>
+      <text x="282" y="48" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#0f172a">Step 2: Pick a Movie</text>
+      <text x="282" y="65" font-size="9" text-anchor="middle" fill="#475569">&amp; Optional Top Genre</text>
+
+      <rect x="392" y="22" width="170" height="62" rx="8" fill="#fff1f2" stroke="#be123c" stroke-width="1.6"/>
+      <text x="477" y="48" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#be123c">Step 3: View Spotlight</text>
+      <text x="477" y="65" font-size="9" text-anchor="middle" fill="#334155">Poster, Story &amp; Links</text>
+
+      <rect x="588" y="22" width="165" height="62" rx="8" fill="#0f172a" stroke="#0f172a" stroke-width="1.5"/>
+      <text x="670" y="48" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">Step 4: Pick a Match</text>
+      <text x="670" y="65" font-size="9" text-anchor="middle" fill="#cbd5e1">Click "Explore Movie"</text>
+
+      <line x1="173" y1="53" x2="198" y2="53" stroke="#be123c" stroke-width="1.8" marker-end="url(#arrow1)"/>
+      <line x1="365" y1="53" x2="390" y2="53" stroke="#be123c" stroke-width="1.8" marker-end="url(#arrow1)"/>
+      <line x1="562" y1="53" x2="586" y2="53" stroke="#be123c" stroke-width="1.8" marker-end="url(#arrow1)"/>
+    </svg>
+  </div>
+  <div class="doc-box">
+    <strong>One-Page Layout Advantage:</strong> Everything fits naturally from top to bottom—header, search/filter bar, selected movie details, and recommendation grid—with zero hidden sidebars.
+  </div>
+</div>
+
+<!-- ==================== PAGE 12: CHAPTER 7 — CODE PART 1 ==================== -->
+<div class="page-break">
+  <h1 class="chapter-title">Chapter 7: Simple Walkthrough of the Python Code (Part 1)</h1>
+
+  <h2>7.1 Clean Project Structure</h2>
+  <p>
+    The whole web application lives inside a single clean Python file, <code>app.py</code>, which is <strong>620 lines</strong> long. It is divided into six easy-to-read sections:
+  </p>
+  <ol>
+    <li><strong>Page Setup &amp; Custom Styling:</strong> Sets page title, wide layout, hides unused sidebar chrome, and styles cards cleanly.</li>
+    <li><strong>Data Loading &amp; ML Model:</strong> Loads <code>movie_data.pkl</code> locally, or rebuilds the model from CSV files when running in the cloud.</li>
+    <li><strong>Poster Fetching &amp; Local Cache:</strong> Downloads real movie posters and fits them to <code>400&times;580</code> pixels.</li>
+    <li><strong>Recommendation Logic:</strong> Sorts similarity scores and applies the genre filter.</li>
+    <li><strong>Top Search &amp; Genre Filter Bar:</strong> Draws the upward-positioned controls.</li>
+    <li><strong>Spotlight Card &amp; 4-Column Results Grid:</strong> Shows the chosen movie and its matching films.</li>
+  </ol>
+
+  <h2>7.2 Loading Data Locally and in the Cloud</h2>
+  <p>
+    On your laptop, <code>movie_data.pkl</code> (187 MB) loads almost instantly. On GitHub, files over 100 MB are blocked. So <code>load_movie_data()</code> automatically falls back to <code>build_model_from_csv()</code>, which reads the two CSV files (45.7 MB total) and creates the TF-IDF matrix in <code>float32</code> format (using half the RAM!):
+  </p>
+<pre class="code-block">def build_model_from_csv():
+    movies_csv = ROOT / "tmdb_5000_movies.csv"
+    credits_csv = ROOT / "tmdb_5000_credits.csv"
+    merged = pd.read_csv(movies_csv).merge(pd.read_csv(credits_csv), on="title")
+    merged = merged[["movie_id", "title", "overview", "genres", "keywords", "cast", "crew"]].copy()
+
+    tags = [
+        " ".join(g + k + c + d).lower()
+        for g, k, c, d in zip(
+            merged["genres"].apply(_parse_names),
+            merged["keywords"].apply(_parse_names),
+            merged["cast"].apply(lambda v: _parse_names(v, limit=3)),
+            merged["crew"].apply(lambda v: _parse_names(v, job="Director")),
+        )
+    ]
+    movies_df = merged[["movie_id", "title", "overview"]].copy()
+    movies_df["tags"] = tags
+
+    tfidf_matrix = TfidfVectorizer(stop_words="english").fit_transform(movies_df["tags"]).astype(np.float32)
+    return movies_df.reset_index(drop=True), cosine_similarity(tfidf_matrix, tfidf_matrix)</pre>
+  <p>
+    Because <code>@st.cache_resource</code> sits right above <code>load_movie_data()</code>, this step runs <strong>only once</strong> when the website starts, and stays saved in memory for all visitors.
+  </p>
+</div>
+
+<!-- ==================== PAGE 13: CHAPTER 7 — CODE PART 2 ==================== -->
+<div class="page-break">
+  <h1 class="chapter-title">Chapter 7: Simple Walkthrough of the Python Code (Part 2)</h1>
+
+  <h2>7.3 Smart Genre Filter &amp; Finding Similar Movies</h2>
+  <p>
+    Whenever a user chooses a genre (like <em>Comedy</em>), <code>on_genre_change()</code> clears any non-matching movie (such as <em>Avatar</em>) and <code>get_genre_positions()</code> filters the movie search box to only that genre. If no movie is picked yet, <code>get_popular_movies()</code> shows top movies for that genre; once a movie is chosen, <code>compute_recommendations()</code> ranks matches by similarity:
+  </p>
+<pre class="code-block">def compute_recommendations(selected_position, selected_genre, limit):
+    scores = [
+        (pos, float(score))
+        for pos, score in enumerate(cosine_sim[selected_position])
+        if pos != selected_position
+    ]
+    if selected_genre != "All Genres":
+        scores = [
+            (pos, score)
+            for pos, score in scores
+            if selected_genre in get_info(movies.iloc[pos]["movie_id"]).get("_genres", [])
+        ]
+    scores.sort(key=lambda item: item[1], reverse=True)
+    return scores[:limit]</pre>
+
+  <h2>7.4 Showing Real Movie Posters Without Any API Key</h2>
+  <p>
+    Because the CSV file does not have poster image paths, we wrote a clean 3-step poster helper in <code>app.py</code>:
+  </p>
+  <ol>
+    <li><strong>Check Local Disk First:</strong> If <code>poster_cache/&lt;movie_id&gt;.jpg</code> already exists, display it immediately in under 5 ms.</li>
+    <li><strong>Fetch Online in Parallel:</strong> <code>prefetch_posters()</code> uses <code>ThreadPoolExecutor(max_workers=8)</code> to fetch uncached posters from IMDb's public JSON endpoint (<code>v3.sg.media-imdb.com</code>), verifying both title match and release year.</li>
+    <li><strong>Resize Uniformly &amp; Save:</strong> Pillow's <code>ImageOps.fit(..., (400, 580))</code> crops every poster cleanly to a <code>20:29</code> ratio. If no online poster matches, <code>render_poster()</code> draws a clean dark gradient card of the exact same size.</li>
+  </ol>
+
+  <h2>7.5 Reusable 4-Column Card Grid &amp; "Explore Movie"</h2>
+  <p>
+    One shared <code>render_movie_grid()</code> function draws both popular genre browsing cards and similarity recommendation cards. Clicking <code>Explore Movie</code> runs <code>select_movie(pos)</code> to open that title in the Spotlight panel.
+  </p>
+</div>
+
+<!-- ==================== PAGE 14: CHAPTER 8 — OUTPUT 1 (IRON MAN) ==================== -->
+<div class="page-break">
+  <h1 class="chapter-title">Chapter 8: Sample Outputs in Simple Words</h1>
+  <h2>8.1 Output Example 1 — Searching "Iron Man" (2008)</h2>
+  <p>
+    <strong>What We Searched:</strong> Selected <strong>Iron Man</strong> in the top bar with genre set to <strong>All Genres</strong>.<br />
+    <strong>In Simple Words:</strong> CineMatch reads the tags for <em>Iron Man</em> (<em>Action, Science Fiction, Superhero, Marvel Comic, Tony Stark, Robert Downey Jr., Jon Favreau</em>) and immediately displays its Spotlight card and 8 closely matching Marvel and superhero films.
+  </p>
+
+  <div class="shot-grid">
+    <div class="shot-card">
+      <img src="screenshots/01_iron_man_spotlight.png" alt="Iron Man Spotlight UI" />
+      <div class="shot-caption">Figure 8.1a: Iron Man Search &amp; Movie Details Card</div>
+    </div>
+    <div class="shot-card">
+      <img src="screenshots/01_iron_man_recommendations.png" alt="Iron Man Recommendations Grid" />
+      <div class="shot-caption">Figure 8.1b: Top Recommended Movies for Iron Man</div>
+    </div>
+  </div>
+
+  <table class="data-table">
+    <thead>
+      <tr><th>Rank</th><th>Recommended Movie</th><th>Year</th><th>Genres</th><th>Rating</th><th>Match %</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td><strong>Iron Man 2</strong></td><td>2010</td><td>Adventure, Action, Science Fiction</td><td>6.6 / 10</td><td><strong>62.4%</strong></td></tr>
+      <tr><td>2</td><td><strong>Iron Man 3</strong></td><td>2013</td><td>Action, Adventure, Science Fiction</td><td>6.8 / 10</td><td><strong>55.2%</strong></td></tr>
+      <tr><td>3</td><td><strong>Avengers: Age of Ultron</strong></td><td>2015</td><td>Action, Adventure, Science Fiction</td><td>7.3 / 10</td><td><strong>47.1%</strong></td></tr>
+      <tr><td>4</td><td><strong>The Avengers</strong></td><td>2012</td><td>Science Fiction, Action, Adventure</td><td>7.4 / 10</td><td><strong>46.9%</strong></td></tr>
+      <tr><td>5</td><td><strong>Captain America: Civil War</strong></td><td>2016</td><td>Adventure, Action, Science Fiction</td><td>7.1 / 10</td><td><strong>43.7%</strong></td></tr>
+      <tr><td>6</td><td><strong>Ant-Man</strong></td><td>2015</td><td>Science Fiction, Action, Adventure</td><td>7.0 / 10</td><td><strong>43.0%</strong></td></tr>
+      <tr><td>7</td><td><strong>The Incredible Hulk</strong></td><td>2008</td><td>Science Fiction, Action, Adventure</td><td>6.1 / 10</td><td><strong>37.2%</strong></td></tr>
+      <tr><td>8</td><td><strong>Captain America: The Winter Soldier</strong></td><td>2014</td><td>Action, Adventure, Science Fiction</td><td>7.6 / 10</td><td><strong>35.8%</strong></td></tr>
+    </tbody>
+  </table>
+  <div class="doc-box">
+    <strong>Why This Result Makes Sense:</strong> First come the direct sequels (<em>Iron Man 2</em> at 62.4% and <em>Iron Man 3</em> at 55.2%) because they share the same main hero, actors, and Marvel tags. Right after them come <em>Avengers</em> and <em>Captain America</em> films where Tony Stark also appears!
+  </div>
+</div>
+
+<!-- ==================== PAGE 15: CHAPTER 8 — OUTPUT 2 (THE DARK KNIGHT) ==================== -->
+<div class="page-break">
+  <h1 class="chapter-title">Chapter 8: Sample Outputs in Simple Words (Continued)</h1>
+  <h2>8.2 Output Example 2 — Searching "The Dark Knight" / Batman (2008)</h2>
+  <p>
+    <strong>What We Searched:</strong> Selected <strong>The Dark Knight</strong> (rating 8.2/10, 152 min) with <strong>All Genres</strong>.<br />
+    <strong>In Simple Words:</strong> CineMatch sees tags like <em>DC Comics, Crime Fighter, Gotham, Christian Bale,</em> and director <em>Christopher Nolan</em>, and recommends the entire Batman movie family cleanly.
+  </p>
+
+  <div class="shot-grid">
+    <div class="shot-card">
+      <img src="screenshots/02_dark_knight_spotlight.png" alt="The Dark Knight Spotlight UI" />
+      <div class="shot-caption">Figure 8.2a: The Dark Knight Spotlight Panel</div>
+    </div>
+    <div class="shot-card">
+      <img src="screenshots/02_dark_knight_recommendations.png" alt="The Dark Knight Recommendations Grid" />
+      <div class="shot-caption">Figure 8.2b: Top Recommended Movies for The Dark Knight</div>
+    </div>
+  </div>
+
+  <table class="data-table">
+    <thead>
+      <tr><th>Rank</th><th>Recommended Movie</th><th>Year</th><th>Genres</th><th>Rating</th><th>Match %</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td><strong>Batman Begins</strong></td><td>2005</td><td>Action, Crime, Drama</td><td>7.5 / 10</td><td><strong>47.5%</strong></td></tr>
+      <tr><td>2</td><td><strong>The Dark Knight Rises</strong></td><td>2012</td><td>Action, Crime, Drama</td><td>7.6 / 10</td><td><strong>44.7%</strong></td></tr>
+      <tr><td>3</td><td><strong>Batman Returns</strong></td><td>1992</td><td>Action, Fantasy</td><td>6.6 / 10</td><td><strong>34.0%</strong></td></tr>
+      <tr><td>4</td><td><strong>Batman &amp; Robin</strong></td><td>1997</td><td>Action, Crime, Fantasy</td><td>4.2 / 10</td><td><strong>32.0%</strong></td></tr>
+      <tr><td>5</td><td><strong>Batman</strong></td><td>1989</td><td>Fantasy, Action</td><td>7.0 / 10</td><td><strong>31.6%</strong></td></tr>
+      <tr><td>6</td><td><strong>Superman III</strong></td><td>1983</td><td>Comedy, Action, Adventure</td><td>5.3 / 10</td><td><strong>30.5%</strong></td></tr>
+      <tr><td>7</td><td><strong>Batman</strong></td><td>1966</td><td>Family, Adventure, Comedy</td><td>6.1 / 10</td><td><strong>30.2%</strong></td></tr>
+      <tr><td>8</td><td><strong>Batman Forever</strong></td><td>1995</td><td>Action, Crime, Fantasy</td><td>5.2 / 10</td><td><strong>28.5%</strong></td></tr>
+    </tbody>
+  </table>
+  <div class="doc-box">
+    <strong>Why This Result Makes Sense:</strong> Even though there are many older Batman movies, the two films directed by the same director (<em>Christopher Nolan</em>) with the same lead actor (<em>Christian Bale</em>)—<em>Batman Begins</em> (47.5%) and <em>The Dark Knight Rises</em> (44.7%)—automatically rank #1 and #2 at the very top!
+  </div>
+</div>
+
+<!-- ==================== PAGE 16: CHAPTER 8 — OUTPUT 3 (SPIDER-MAN) ==================== -->
+<div class="page-break">
+  <h1 class="chapter-title">Chapter 8: Sample Outputs in Simple Words (Continued)</h1>
+  <h2>8.3 Output Example 3 — Searching "Spider-Man" (2002)</h2>
+  <p>
+    <strong>What We Searched:</strong> Selected <strong>Spider-Man</strong> (Fantasy, Action, 121 min, 6.8/10) with <strong>All Genres</strong>.<br />
+    <strong>In Simple Words:</strong> CineMatch matches Sam Raimi's Spider-Man trilogy first using shared actors (<em>Tobey Maguire, Kirsten Dunst</em>) and director tags, and then lists related Marvel superhero movies.
+  </p>
+
+  <div class="shot-grid">
+    <div class="shot-card">
+      <img src="screenshots/03_spiderman_spotlight.png" alt="Spider-Man Spotlight UI" />
+      <div class="shot-caption">Figure 8.3a: Spider-Man Spotlight Panel</div>
+    </div>
+    <div class="shot-card">
+      <img src="screenshots/03_spiderman_recommendations.png" alt="Spider-Man Recommendations Grid" />
+      <div class="shot-caption">Figure 8.3b: Top Recommended Movies for Spider-Man</div>
+    </div>
+  </div>
+
+  <table class="data-table">
+    <thead>
+      <tr><th>Rank</th><th>Recommended Movie</th><th>Year</th><th>Genres</th><th>Rating</th><th>Match %</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td><strong>Spider-Man 3</strong></td><td>2007</td><td>Fantasy, Action, Adventure</td><td>5.9 / 10</td><td><strong>43.5%</strong></td></tr>
+      <tr><td>2</td><td><strong>Spider-Man 2</strong></td><td>2004</td><td>Action, Adventure, Fantasy</td><td>6.7 / 10</td><td><strong>39.0%</strong></td></tr>
+      <tr><td>3</td><td><strong>Avengers: Age of Ultron</strong></td><td>2015</td><td>Action, Adventure, Science Fiction</td><td>7.3 / 10</td><td><strong>18.4%</strong></td></tr>
+      <tr><td>4</td><td><strong>The Avengers</strong></td><td>2012</td><td>Science Fiction, Action, Adventure</td><td>7.4 / 10</td><td><strong>17.7%</strong></td></tr>
+      <tr><td>5</td><td><strong>Ant-Man</strong></td><td>2015</td><td>Science Fiction, Action, Adventure</td><td>7.0 / 10</td><td><strong>17.2%</strong></td></tr>
+      <tr><td>6</td><td><strong>Iron Man 2</strong></td><td>2010</td><td>Adventure, Action, Science Fiction</td><td>6.6 / 10</td><td><strong>16.8%</strong></td></tr>
+      <tr><td>7</td><td><strong>Thor: The Dark World</strong></td><td>2013</td><td>Action, Adventure, Fantasy</td><td>6.8 / 10</td><td><strong>16.0%</strong></td></tr>
+      <tr><td>8</td><td><strong>X-Men</strong></td><td>2000</td><td>Adventure, Action, Science Fiction</td><td>6.8 / 10</td><td><strong>15.5%</strong></td></tr>
+    </tbody>
+  </table>
+  <div class="doc-box">
+    <strong>Why This Result Makes Sense:</strong> <em>Spider-Man 3</em> (43.5%) and <em>Spider-Man 2</em> (39.0%) sit clearly above everything else because of the exact same director and lead cast, while shared Marvel comic tags naturally connect the remaining slots to <em>Avengers</em>, <em>Ant-Man</em>, <em>Iron Man 2</em>, <em>Thor</em>, and <em>X-Men</em>.
+  </div>
+</div>
+
+<!-- ==================== PAGE 17: CHAPTER 9 — TESTING ==================== -->
+<div class="page-break" style="font-size:9.6pt; line-height:1.42;">
+  <h1 class="chapter-title" style="margin-bottom:8px;">Chapter 9: Testing &amp; Verification Checks</h1>
+
+  <h2 style="margin-top:6px;">9.1 How We Tested the Complete Project</h2>
+  <p style="margin-bottom:6px;">
+    Before submitting the project and deploying it live, we checked every part of CineMatch—Python syntax, Machine Learning accuracy, poster loading, visual alignment, and cloud deployment—to make sure nothing crashes or looks broken.
+  </p>
+
+  <table class="data-table" style="font-size:8.6pt; margin:4px 0 8px 0;">
+    <thead>
+      <tr><th>What We Tested</th><th>How We Tested It</th><th>Result We Observed</th><th>Status</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1. Python Code Syntax</strong></td>
+        <td>Ran <code>python -m py_compile app.py</code></td>
+        <td>Finished with exit code 0 (zero syntax errors)</td>
+        <td><strong>PASS</strong></td>
+      </tr>
+      <tr>
+        <td><strong>2. Cloud CSV Model vs Local Pickle</strong></td>
+        <td>Compared <code>build_model_from_csv()</code> (<code>float32</code>) against <code>movie_data.pkl</code> (<code>float64</code>)</td>
+        <td>Exact 4,809 rows &amp; tags match; max difference <code>2.38e-07</code>; top-5 results 100% identical; built in <strong>5.35 sec</strong></td>
+        <td><strong>PASS</strong></td>
+      </tr>
+      <tr>
+        <td><strong>3. Real Poster Images</strong></td>
+        <td>Opened live browser across Avatar, Inception, Iron Man, The Dark Knight, and Spider-Man</td>
+        <td>9 out of 9 posters rendered visibly per query (HTTP 200 OK); zero broken images</td>
+        <td><strong>PASS</strong></td>
+      </tr>
+      <tr>
+        <td><strong>4. Card Alignment</strong></td>
+        <td>Checked horizontal alignment of all 4 cards per row</td>
+        <td>Every Synopsis &amp; Explore button lined up at the exact same height across both rows</td>
+        <td><strong>PASS</strong></td>
+      </tr>
+      <tr>
+        <td><strong>5. Genre Filter &amp; Search Sync</strong></td>
+        <td>Switched top genre dropdown to <em>Comedy</em> and clicked <em>Explore Movie</em></td>
+        <td>Cleared <em>Avatar</em>, filtered movie dropdown to 1,723 Comedy films, and showed <em>Popular Comedy Movies</em> cleanly</td>
+        <td><strong>PASS</strong></td>
+      </tr>
+      <tr>
+        <td><strong>6. Live Cloud Website</strong></td>
+        <td>Opened the public <code>streamlit.app</code> link after GitHub push</td>
+        <td>App woke cleanly, displayed updated UI, and loaded all 9 posters with 0 errors</td>
+        <td><strong>PASS</strong></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 style="margin:6px 0 4px 0;">9.2 Memory, Speed &amp; Genre-First Verification</h2>
+  <div class="doc-box" style="margin:4px 0 8px 0; padding:7px 11px; font-size:9.2pt;">
+    <ul style="margin:0;">
+      <li style="margin-bottom:2px;"><strong>Laptop Startup / Cloud Cold Start:</strong> ~1s locally (<code>movie_data.pkl</code>) or <strong>5.35s</strong> in cloud (<code>float32</code>, ~92 MB RAM).</li>
+      <li style="margin-bottom:0;"><strong>Click Speed:</strong> Searching a movie or changing a genre filter responds in <strong>under 10 milliseconds</strong>.</li>
+    </ul>
+  </div>
+  <div class="shot-card" style="width:58%; margin: 4px auto 0 auto; padding:5px;">
+    <img src="screenshots/04_comedy_genre_browse.png" alt="Comedy Genre Filter Browsing" style="max-height:58mm; width:auto; max-width:100%; object-fit:contain; margin:0 auto;" />
+    <div class="shot-caption" style="font-size:7.9pt;">Figure 9.1: Selecting "Comedy" clears non-Comedy titles and shows Popular Comedy Movies</div>
+  </div>
+</div>
+
+<!-- ==================== PAGE 18: CHAPTER 10 — GITHUB & MOBILE DEPLOYMENT ==================== -->
+<div class="page-break">
+  <h1 class="chapter-title">Chapter 10: GitHub Push &amp; Mobile Phone Deployment</h1>
+
+  <h2>10.1 Why You Cannot Open <code>localhost</code> on Your Phone When PC Is Off</h2>
+  <p>
+    When you run Streamlit on your laptop, it prints a local address like <code>http://localhost:8501</code>. That local address only works while your laptop stays on and Streamlit stays running. To open CineMatch anytime on a mobile phone—even when your laptop is shut down—we deployed it online on <strong>Streamlit Community Cloud</strong>.
+  </p>
+
+  <h2>10.2 Solving GitHub's 100 MB File Size Limit</h2>
+  <p>
+    GitHub blocks normal uploads for any single file bigger than 100 MB, and our local <code>movie_data.pkl</code> is <strong>187.48 MB</strong>. Instead of failing on upload, we solved this cleanly using two configuration files:
+  </p>
+  <table class="data-table">
+    <thead>
+      <tr><th>File</th><th>What It Does</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>.gitignore</code></td>
+        <td>Tells Git to skip <code>movie_data.pkl</code> (187 MB), <code>.venv/</code>, and <code>poster_cache/</code> so only the clean ~46 MB code and CSV files are pushed to GitHub.</td>
+      </tr>
+      <tr>
+        <td><code>requirements.txt</code></td>
+        <td>Lists the 6 required Python libraries (<code>streamlit</code>, <code>pandas</code>, <code>numpy</code>, <code>scikit-learn</code>, <code>requests</code>, <code>pillow</code>) so the cloud server installs them automatically.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>10.3 Step-by-Step Deployment Summary</h2>
+  <ol>
+    <li>Initialized Git in the project folder and connected remote <code>origin</code> to <code>SanketMaurya0408/cinematch-movie-recommender</code>.</li>
+    <li>Pushed <code>app.py</code>, <code>requirements.txt</code>, <code>.gitignore</code>, <code>Movie_Recommendation_System.ipynb</code>, <code>tmdb_5000_movies.csv</code> (5.7 MB), and <code>tmdb_5000_credits.csv</code> (40.04 MB) to branch <code>main</code>.</li>
+    <li>Connected the GitHub repo on <strong>share.streamlit.io</strong> with main file <code>app.py</code> and clicked <strong>Deploy</strong>.</li>
+    <li>Whenever any new edit is pushed to GitHub <code>main</code>, Streamlit Community Cloud updates the phone link automatically within a minute!</li>
+  </ol>
+
+  <div class="tip-box" style="text-align:center;">
+    <strong>Permanent Live Phone Link:</strong><br />
+    https://cinematch-movie-recommender-f9tyz3tpwyn9e7urghmapk.streamlit.app/
+  </div>
+</div>
+
+<!-- ==================== PAGE 19: CHAPTER 11 & 12 — CONCLUSION & REFERENCES ==================== -->
+<div>
+  <h1 class="chapter-title">Chapter 11 &amp; 12: Advantages, Limitations, Conclusion &amp; References</h1>
+
+  <h2>11.1 Main Advantages of CineMatch</h2>
+  <ul>
+    <li><strong>Instant Results for Anyone:</strong> No account creation, login, or past ratings required.</li>
+    <li><strong>Simple &amp; Professional UI:</strong> Top-bar search and genre filter, uniform movie posters, and zero confusing clutter.</li>
+    <li><strong>Works Everywhere:</strong> Runs both offline on a laptop and online on any mobile phone.</li>
+  </ul>
+
+  <h2>11.2 Known Limitations</h2>
+  <ul>
+    <li><strong>Movies Up to ~2017 Only:</strong> The TMDB 5000 dataset stops around 2017, so brand-new releases are not included unless newer CSV data is added.</li>
+    <li><strong>Title-Merge Duplicates:</strong> Merging the two CSVs by <code>title</code> instead of numeric <code>id</code> produces 6 extra rows (4,809 instead of 4,803).</li>
+    <li><strong>Metadata-Only Matching:</strong> Recommendations rely on movie tags (genres, cast, director, keywords) rather than personal user taste history.</li>
+  </ul>
+
+  <h2>11.3 Future Improvements</h2>
+  <ul>
+    <li><strong>Live TMDB API Sync:</strong> Connect an optional TMDB key to pull newly released 2025–2026+ movies automatically.</li>
+    <li><strong>Deep Story Embeddings:</strong> Use sentence embeddings (like Sentence-BERT) on movie plot summaries to catch deeper story similarities.</li>
+    <li><strong>ID-Based Dataset Merge:</strong> Merge on movie ID instead of title to remove the 6 duplicate rows.</li>
+  </ul>
+
+  <h2>12.1 Conclusion</h2>
+  <p>
+    CineMatch successfully turns a machine learning movie recommender notebook into a clean, fast, and real-world website. Using TF-IDF and Cosine Similarity on 4,809 films, it delivers accurate matches with real posters, top-bar genre filtering, and permanent cloud access on mobile phones—making it a complete, practical minor project.
+  </p>
+
+  <h2>12.2 References</h2>
+  <ol style="font-size:9.3pt;">
+    <li>TMDB 5000 Movie Dataset (Kaggle): <code>https://www.kaggle.com/datasets/tmdb/tmdb-movie-metadata</code></li>
+    <li>Scikit-Learn Documentation (<code>TfidfVectorizer</code> &amp; <code>cosine_similarity</code>): <code>https://scikit-learn.org/</code></li>
+    <li>Streamlit Documentation &amp; Community Cloud: <code>https://docs.streamlit.io/</code></li>
+    <li>Pandas Data Analysis Library: <code>https://pandas.pydata.org/</code></li>
+    <li>Salton, G. &amp; Buckley, C. (1988). <em>Term-weighting approaches in automatic text retrieval.</em></li>
+    <li>Ricci, F., Rokach, L., &amp; Shapira, B. (2015). <em>Recommender Systems Handbook.</em> Springer.</li>
+  </ol>
+</div>
+
+</body>
+</html>
