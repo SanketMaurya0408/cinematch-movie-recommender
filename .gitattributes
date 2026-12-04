@@ -1,0 +1,4 @@
+# Keep GitHub's language bar honest: the project is Python, not HTML.
+College_Minor_Project_Report/** linguist-documentation
+*.html linguist-documentation
+*.ipynb linguist-documentation
