@@ -49,13 +49,26 @@ The first run builds the similarity matrix from the CSV files, which takes a sho
 ## Project structure
 
 ```text
-├── app.py                         Streamlit app and recommendation logic
+├── app.py                         Streamlit interface, caching and poster fetching
+├── recommender.py                 recommendation logic (no Streamlit, fully tested)
+├── tests/                         pytest suite
 ├── Movie_Recommendation_System.ipynb   exploration and model-building notebook
 ├── tmdb_5000_movies.csv           dataset (TMDB 5000)
 ├── tmdb_5000_credits.csv          cast and crew data
 ├── requirements.txt
+├── requirements-dev.txt           adds pytest and ruff
 └── College_Minor_Project_Report/  thesis, presentation and viva material
 ```
+
+## Development
+
+```bash
+pip install -r requirements-dev.txt
+ruff check .
+pytest
+```
+
+The tests cover the parsing and ranking logic on small synthetic data, golden results on the real dataset (for example, Iron Man's top matches are Iron Man 2 and Iron Man 3) and a smoke test that starts the Streamlit app. CI runs them on Python 3.11 and 3.12 for every push and pull request.
 
 ## Data
 

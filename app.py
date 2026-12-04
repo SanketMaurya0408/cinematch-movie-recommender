@@ -1,7 +1,5 @@
-import ast
 import concurrent.futures
 import html
-import json
 import os
 import pickle
 import re
@@ -10,11 +8,19 @@ import urllib.parse
 from io import BytesIO
 from pathlib import Path
 
-import numpy as np
 import pandas as pd
 import requests
 import streamlit as st
 from PIL import Image, ImageOps
+
+from recommender import (
+    ALL_GENRES,
+    build_model_from_csv,
+    normalize_id,
+    parse_genre_names,
+    rank_similar,
+    safe_float,
+)
 
 # ==========================================
 # 1. PAGE SETUP & CLEAN WEBSITE STYLES
@@ -114,60 +120,6 @@ st.markdown(
 # 2. DATA LOADING & CONTENT-BASED MODEL
 # ==========================================
 
-def normalize_id(value):
-    """Convert numeric or string movie IDs into a clean integer string."""
-    try:
-        return str(int(float(value)))
-    except (TypeError, ValueError, OverflowError):
-        return None
-
-
-def _parse_names(raw_value, limit=None, job=None):
-    """Extract name strings from serialized TMDB JSON/list columns."""
-    if not isinstance(raw_value, str) or not raw_value.strip():
-        return []
-    try:
-        items = ast.literal_eval(raw_value)
-    except (ValueError, SyntaxError):
-        return []
-    if not isinstance(items, list):
-        return []
-    if job is not None:
-        items = [x for x in items if isinstance(x, dict) and x.get("job") == job]
-    elif limit is not None:
-        items = items[:limit]
-    return [x["name"] for x in items if isinstance(x, dict) and x.get("name")]
-
-
-def build_model_from_csv():
-    """Build the movie DataFrame and TF-IDF cosine similarity matrix from CSV files."""
-    movies_csv = ROOT / "tmdb_5000_movies.csv"
-    credits_csv = ROOT / "tmdb_5000_credits.csv"
-    if not movies_csv.exists() or not credits_csv.exists():
-        raise FileNotFoundError("Missing movie_data.pkl and TMDB CSV files.")
-
-    from sklearn.feature_extraction.text import TfidfVectorizer
-    from sklearn.metrics.pairwise import cosine_similarity
-
-    merged = pd.read_csv(movies_csv).merge(pd.read_csv(credits_csv), on="title")
-    merged = merged[["movie_id", "title", "overview", "genres", "keywords", "cast", "crew"]].copy()
-
-    tags = [
-        " ".join(g + k + c + d).lower()
-        for g, k, c, d in zip(
-            merged["genres"].apply(_parse_names),
-            merged["keywords"].apply(_parse_names),
-            merged["cast"].apply(lambda v: _parse_names(v, limit=3)),
-            merged["crew"].apply(lambda v: _parse_names(v, job="Director")),
-        )
-    ]
-    movies_df = merged[["movie_id", "title", "overview"]].copy()
-    movies_df["tags"] = tags
-
-    tfidf_matrix = TfidfVectorizer(stop_words="english").fit_transform(movies_df["tags"]).astype(np.float32)
-    return movies_df.reset_index(drop=True), cosine_similarity(tfidf_matrix, tfidf_matrix)
-
-
 @st.cache_resource(show_spinner="Loading recommendation engine...")
 def load_movie_data():
     """Load precomputed pickle locally or build TF-IDF similarity from CSVs in cloud."""
@@ -180,7 +132,7 @@ def load_movie_data():
                 return movies_df.reset_index(drop=True), sim_matrix
         except (OSError, EOFError, ValueError, AttributeError, ModuleNotFoundError, pickle.UnpicklingError):
             pass
-    return build_model_from_csv()
+    return build_model_from_csv(ROOT)
 
 
 @st.cache_data
@@ -196,11 +148,7 @@ def load_movie_metadata():
         if movie_id is None:
             continue
         info = row.to_dict()
-        try:
-            raw_genres = json.loads(info["genres"]) if isinstance(info.get("genres"), str) else []
-        except (json.JSONDecodeError, TypeError):
-            raw_genres = []
-        info["_genres"] = [g["name"] for g in raw_genres if isinstance(g, dict) and g.get("name")]
+        info["_genres"] = parse_genre_names(info.get("genres"))
         metadata_map[movie_id] = info
     return metadata_map
 
@@ -361,15 +309,6 @@ def render_poster(movie_id, title, info, match_percent=None):
 # 4. RECOMMENDATION ENGINE & UI HELPERS
 # ==========================================
 
-def _safe_float(val):
-    if val is None or pd.isna(val):
-        return 0.0
-    try:
-        return float(val)
-    except (TypeError, ValueError):
-        return 0.0
-
-
 def get_genre_positions(selected_genre):
     """Return dataset row indices matching the selected genre."""
     if selected_genre == "All Genres":
@@ -385,7 +324,7 @@ def get_popular_movies(positions, limit):
     """Return top movies from positions sorted by TMDB popularity."""
     ranked = sorted(
         positions,
-        key=lambda pos: _safe_float(get_info(movies.iloc[pos]["movie_id"]).get("popularity")),
+        key=lambda pos: safe_float(get_info(movies.iloc[pos]["movie_id"]).get("popularity")),
         reverse=True,
     )
     return [(pos, None) for pos in ranked[:limit]]
@@ -393,19 +332,10 @@ def get_popular_movies(positions, limit):
 
 def compute_recommendations(selected_position, selected_genre, limit):
     """Rank similar movies by cosine similarity and apply optional genre filtering."""
-    scores = [
-        (pos, float(score))
-        for pos, score in enumerate(cosine_sim[selected_position])
-        if pos != selected_position
-    ]
-    if selected_genre != "All Genres":
-        scores = [
-            (pos, score)
-            for pos, score in scores
-            if selected_genre in get_info(movies.iloc[pos]["movie_id"]).get("_genres", [])
-        ]
-    scores.sort(key=lambda item: item[1], reverse=True)
-    return scores[:limit]
+    allowed = None
+    if selected_genre != ALL_GENRES:
+        allowed = set(get_genre_positions(selected_genre))
+    return rank_similar(cosine_sim[selected_position], selected_position, limit, allowed)
 
 
 def select_movie(position):
@@ -430,7 +360,7 @@ def render_movie_grid(card_items):
     """Render a uniform 4-column grid of movie recommendation or browse cards."""
     for start in range(0, len(card_items), 4):
         row = card_items[start:start + 4]
-        for col, (pos, similarity) in zip(st.columns(4, gap="medium"), row):
+        for col, (pos, similarity) in zip(st.columns(4, gap="medium"), row, strict=False):
             movie = movies.iloc[pos]
             title = str(movie["title"])
             mid = movie["movie_id"]
