@@ -70,3 +70,7 @@ The [TMDB 5000 Movie Dataset](https://www.kaggle.com/datasets/tmdb/tmdb-movie-me
 ## Author
 
 Built by [Sanket Maurya](https://github.com/SanketMaurya0408) · [Portfolio](https://sanket-verse.vercel.app)
+
+## License
+
+MIT. See [LICENSE](LICENSE). The TMDB data in the CSV files has its own terms (see the dataset page above).
